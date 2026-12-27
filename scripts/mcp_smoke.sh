@@ -18,9 +18,18 @@ STEP_OUT="$TMP/smoke_plate.step"
 STL_OUT="$TMP/smoke_plate.stl"
 FIXTURE="$ROOT/tests/fixtures/plane_front_blind.SLDPRT"
 
-if [ ! -s "$FIXTURE" ]; then
-  bash "$ROOT/scripts/fetch_fixtures.sh" >/dev/null
+HAVE_FIXTURE=0
+if [ -s "$FIXTURE" ]; then
+  HAVE_FIXTURE=1
+else
+  if bash "$ROOT/scripts/fetch_fixtures.sh" > "$TMP/fetch.log" 2>&1 && [ -s "$FIXTURE" ]; then
+    HAVE_FIXTURE=1
+  else
+    echo "mcp_smoke: native SLDPRT fixture unavailable; skipping that check" >&2
+    sed 's/^/  fetch: /' "$TMP/fetch.log" >&2 || true
+  fi
 fi
+export HAVE_FIXTURE
 
 REQ=$(cat <<EOF
 {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"mcp-smoke","version":"1.0"}}}
@@ -76,9 +85,15 @@ m = measured["measure"]
 assert abs(m["volume_mm3"] - created["volume_mm3"]) / created["volume_mm3"] < 1e-3, (m, created)
 assert m["mass_kg"] > 0
 
-native = tool_json(7)
-assert native["format"] == "sldprt", native
-assert native["model"]["volume_mm3"] is not None, native
+have_fixture = os.environ.get("HAVE_FIXTURE") == "1"
+native_vol = None
+if have_fixture:
+    native = tool_json(7)
+    assert native["format"] == "sldprt", native
+    assert native["model"]["volume_mm3"] is not None, native
+    native_vol = native["model"]["volume_mm3"]
+else:
+    assert resp[7]["result"]["isError"] is True, "missing fixture must yield a tool error"
 
 fmts = tool_json(8)
 assert any(f["id"] == "sldprt" and f["read"] for f in fmts)
@@ -89,6 +104,7 @@ assert "nodes" in schema and "example" in schema
 # unknown tool → isError true, not a protocol error
 assert resp[10]["result"]["isError"] is True
 
+native_note = f"native sldprt volume {native_vol:.1f} mm^3" if native_vol is not None else "native sldprt check skipped"
 print(f"mcp_smoke: OK — {len(lines)} responses, {len(tools)} tools, "
-      f"created volume {created['volume_mm3']:.1f} mm^3, native sldprt volume {native['model']['volume_mm3']:.1f} mm^3")
+      f"created volume {created['volume_mm3']:.1f} mm^3, {native_note}")
 PY

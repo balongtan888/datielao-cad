@@ -25,9 +25,12 @@ jobs:
         with:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
-      - name: Fetch binary fixture
+      - name: Fetch binary fixture (best effort)
         shell: bash
-        run: bash scripts/fetch_fixtures.sh
+        run: |
+          set -o pipefail
+          bash scripts/fetch_fixtures.sh 2>&1 | tee fetch.log \
+            || echo "::warning title=SLDPRT fixture::download failed; Rust tests do not need it"
       - name: cargo fmt (informational)
         if: matrix.os == 'ubuntu-latest'
         continue-on-error: true
@@ -57,6 +60,9 @@ jobs:
           {
             echo "CI failed on commit ${{ github.sha }} (${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
             echo '```'
+            echo '--- fetch.log (tail) ---'
+            tail -c 3000 fetch.log 2>/dev/null || true
+            echo
             echo '--- build.log (tail) ---'
             tail -c 12000 build.log 2>/dev/null || true
             echo
@@ -76,8 +82,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - name: Fetch binary fixture
-        run: bash scripts/fetch_fixtures.sh
+      - name: Fetch binary fixture (best effort)
+        run: |
+          set -o pipefail
+          bash scripts/fetch_fixtures.sh 2>&1 | tee fetch.log \
+            || echo "::warning title=SLDPRT fixture::download failed; native SLDPRT check will be skipped"
       - name: Build CLI
         shell: bash
         run: |
@@ -95,7 +104,14 @@ jobs:
           {
             echo "MCP smoke failed on commit ${{ github.sha }} (${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
             echo '```'
-            tail -c 12000 test.log 2>/dev/null || true
+            echo '--- fetch.log (tail) ---'
+            tail -c 3000 fetch.log 2>/dev/null || true
+            echo
+            echo '--- build.log (tail) ---'
+            tail -c 8000 build.log 2>/dev/null || true
+            echo
+            echo '--- test.log (tail) ---'
+            tail -c 8000 test.log 2>/dev/null || true
             echo '```'
           } > issue.md
           gh issue create --title "MCP smoke failure: ${GITHUB_SHA::7}" --body-file issue.md || true

@@ -1,8 +1,10 @@
 {
   "mcpServers": {
-    "datielao": {
+    "datielao-cad": {
       "command": "datielao",
-      "args": ["mcp"]
+      "args": [
+        "mcp"
+      ]
     }
   }
 }
