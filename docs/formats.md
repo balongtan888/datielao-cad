@@ -1,81 +1,63 @@
-# Formats
+# Supported formats (v0.1)
 
-`datielao formats` prints the capability table compiled into your build.
-Conformance tiers (L1–L9) come from the native codec stack: higher is more
-complete (L9 ≈ full upstream fidelity).
+Mech3D CAD (机械三维建模) reads and converts mechanical CAD files with a pure
+Rust pipeline. This page describes each format, what is decoded, the engine,
+and the conformance tier reported by `datielao formats`.
 
-## Read / write matrix (v0.1.0)
+## Read / write matrix
 
-| Format | Extensions | Read | Write | Engine | Tier |
-| ------ | ---------- | ---- | ----- | ------ | ---- |
-| STEP Part 21 (AP203/AP214/AP242) | `.step` `.stp` `.p21` | yes | yes | cadmpeg | L8 |
-| IGES 5.3 | `.igs` `.iges` | yes | yes | cadmpeg | L9 |
-| SolidWorks part | `.sldprt` | yes | – | cadmpeg | L4 |
-| SolidWorks assembly | `.sldasm` | yes | – | cadmpeg | L4 |
-| CATIA V5 part | `.CATPart` | yes | – | cadmpeg | L3 |
-| CATIA V5 product | `.CATProduct` | yes | – | cadmpeg | L3 |
-| Siemens NX part | `.prt` | yes | – | cadmpeg | L3 |
-| STL (binary + ASCII) | `.stl` | yes | yes | datielao-core | – |
-| Wavefront OBJ | `.obj` | yes | yes | datielao-core | – |
-| Stanford PLY (ASCII) | `.ply` | yes | yes | datielao-core | – |
-| 3MF | `.3mf` | yes | yes | datielao-core | – |
-| Creo Parametric `.prt` | `.prt` | not compiled | – | – | L1 |
-| Autodesk Inventor | `.ipt` `.iam` | not compiled | – | – | L3 |
-| ACIS SAT/SAB | `.sat` `.sab` `.smt` | not compiled | – | – | L3 |
-| FreeCAD document | `.FCStd` | not compiled | – | – | L5 |
-| Rhino 3DM | `.3dm` | not compiled | – | – | L3 |
+| Format | Extensions | Read | Write | Engine |
+| ------ | ---------- | ---- | ----- | ------ |
+| STEP AP203/AP214/AP242 | `.step` `.stp` `.p21` | ✓ | ✓ | cadmpeg |
+| IGES 5.3 | `.igs` `.iges` | ✓ | ✓ | cadmpeg |
+| SolidWorks part / assembly | `.sldprt` `.sldasm` | ✓ | – | cadmpeg |
+| CATIA V5 part / product | `.CATPart` `.CATProduct` | ✓ | – | cadmpeg |
+| Siemens NX part | `.prt` | ✓ | – | cadmpeg |
+| STL (binary / ASCII) | `.stl` | ✓ | ✓ | datielao-core |
+| OBJ | `.obj` | ✓ | ✓ | datielao-core |
+| PLY (ASCII) | `.ply` | ✓ | ✓ | datielao-core |
+| 3MF | `.3mf` | ✓ | ✓ | datielao-core |
 
-Notes:
+## Conformance tiers
 
-- **`.prt` is ambiguous** (Siemens NX vs Creo). Detection uses magic numbers
-  (NX files start with the `SPLM` signature); an unrecognised `.prt` is
-  reported as unsupported with a hint to export STEP.
-- **SolidWorks / CATIA / NX are read-only**. They are decoded natively to the
-  same internal B-rep representation and can be measured, inspected, meshed
-  and re-exported as STEP or IGES.
-- **3MF** reading honours build-item transforms and unit conversion
-  (millimetre supported; other length units are scaled).
-- **PLY** is ASCII in v0.1 (binary PLY is rejected with a clear error).
+The tier is the highest level of geometry the codec can transfer for that
+format (higher = more exact information preserved):
 
-## What "read" means per format
+- **L9 / L8 (exchange)**: IGES / STEP — exact B-rep (analytic + NURBS).
+- **L4 (SolidWorks)**: exact B-rep faces, topology and assembly structure for
+  commonly used features.
+- **L3 (CATIA V5 / Siemens NX)**: B-rep with partial feature/topology
+  coverage; decode losses are reported in `losses`.
+- **Container-only**: files that decode without geometry are reported as
+  structure/metadata; conversion is refused rather than writing an empty model.
 
-| Capability | STEP | IGES | SLDPRT/SLDASM | CATPart/CATProduct | NX PRT | Mesh |
-| ---------- | ---- | ---- | ------------- | ------------------ | ------ | ---- |
-| `inspect` topology + surfaces | ✓ | ✓ | ✓ (as transferred) | ✓ | ✓ | mesh digits only |
-| `measure` exact volume/area/bbox | ✓ | ✓ | ✓ (if B-rep present) | ✓ | ✓ | mass props from mesh |
-| `mesh` / `convert` to STL/OBJ/PLY/3MF | ✓ | ✓ | ✓ | ✓ | ✓ | mesh → mesh only |
-| `convert` to STEP/IGES | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ (refused) |
-| STEP header / census section in `inspect` | ✓ | – | – | – | – | – |
+## Format detection
 
-## Decode losses and diagnostics
+`datielao-core::format` detects formats content-first: a magic-number check
+runs before the extension fallback, so a misnamed `.step` that is really binary
+STL (or a `.SLDPRT` that starts with the OLE header) is identified correctly.
+Binary STL sniffing requires `file_size == 84 + 50 * triangles` and is skipped
+for native CAD extensions (`.sldprt`, `.sldasm`, `.CATPart`, `.CATProduct`,
+`.prt`, `.ipt`, `.iam`, `.fcstd`, `.3dm`, `.sat`, `.sab`, `.smt`).
 
-Every `inspect` / `measure` / `convert` result carries diagnostics from the
-decoder:
+## Units
 
-```json
-"diagnostics": {
-  "format": "catpart",
-  "losses": ["..."],
-  "warnings": ["..."],
-  "entities_total": 1234,
-  "entities_transferred": 1200
-}
-```
+- Model length: **mm**; area mm²; volume mm³; density g/cm³; mass kg;
+  inertia kg·m².
+- STEP / IGES length units are read from the file header and converted to mm
+  when needed.
+- 3MF build transforms and its unit attribute are applied on read.
 
-If a native file only contains structure (no geometry transfer), `measure`
-fails with an explicit error and `inspect` still reports the container
-summary (streams, feature counts, metadata). Always check `geometry_transferred`
-in the JSON when automating.
+## Losses and diagnostics
 
-## Not yet supported (roadmap)
+Every decode returns a `losses` list (`area`, `volume`, `reason`, ...) and a
+`diagnostics` block. Nothing is silently dropped: if a face is refused, a
+surface is approximated or a container has no geometry, the report says so.
 
-- Creo Parametric `.prt`/`.asm` (L1 → needs compiled decoder)
-- Inventor, ACIS SAT/SAB, FreeCAD `.FCStd`, Rhino `.3dm` (codecs exist in
-  the ecosystem but are not enabled in the default build)
-- Writing native SolidWorks / CATIA / NX files — these formats are
-  proprietary and no safe writer exists in pure Rust; use STEP or IGES for
-  round-tripping back into those systems.
-- Binary PLY, glTF, 3DS.
+## Known limits (v0.1)
 
-If you need one of these, export STEP from the source CAD system — `datielao`
-reads STEP at tier L8 and reads it exactly.
+- Creo, Inventor, ACIS SAT/SAB, FreeCAD `.FCStd`, Rhino `.3dm` codecs are not
+  compiled into the default build (see `docs/roadmap.md`).
+- Mesh → STEP conversion is refused (meshes carry no B-rep).
+- Writing proprietary native formats (`.sldprt`, `.CATPart`, `.prt`) is out of
+  scope; write STEP or IGES instead.
