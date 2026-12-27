@@ -1,0 +1,46 @@
+# DatieLao CAD 打铁佬 CAD — annotated changelog
+
+All notable changes to this project are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-12-27
+
+First public release: the "AI 时代的机械三维建模看图王".
+
+### Added
+
+- **CLI `datielao`** with subcommands:
+  - `inspect` — format, STEP header & entity census, topology counts, surface
+    kinds, cylinder diameters (hole table), per-body volumes, bbox, diagnostics
+  - `measure` — exact B-rep volume / area / bbox / per-body mass & centroid, or
+    mesh mass properties for STL/OBJ/PLY/3MF
+  - `convert` / `mesh` — B-rep → STEP / IGES / STL / OBJ / PLY / 3MF; mesh ↔ mesh
+  - `compare` — revision diff (volume/area/bbox deltas, body-level diff, verdict)
+  - `create` — parametric CSG modeling from a JSON recipe, exact STEP export
+  - `formats` — capability table
+  - `recipe schema|example`, `version`
+  - `mcp` — MCP stdio server
+- **MCP server** (`datielao mcp`) with 8 tools: `list_formats`, `inspect_model`,
+  `measure_model`, `mesh_model`, `convert_model`, `compare_models`,
+  `create_model`, `get_recipe_schema`.
+- **Native CAD decoding** via pure-Rust `cadmpeg` codecs:
+  - SolidWorks `.sldprt` / `.sldasm` (L4)
+  - CATIA V5 `.CATPart` / `.CATProduct` (L3)
+  - Siemens NX `.prt` (L3)
+  - STEP Part 21 (L8), IGES (L9)
+- **Mesh I/O** in `datielao-core`: binary + ASCII STL, OBJ, ASCII PLY, 3MF
+  (with build transforms and unit conversion).
+- **STEP census**: lightweight Part 21 entity/header parser, cylinder-diameter
+  histogram, product names, assembly links, length unit.
+- **Parametric modeling** on the `cad-kernel` kernel: `box`, `cylinder`,
+  `cone`, `sphere`, `torus`, `square_prism`, `union` / `cut` / `intersect`,
+  `round` (fillet), `translate`, `rotate`; exports exact STEP and meshes.
+- **Gear modeling**: `gear` recipe node — full-depth involute spur gear
+  (module, teeth, pressure angle, thickness, optional bore) sampled from the
+  involute equation and extruded to exact B-rep; example `examples/gear_spur.json`.
+- **Docs**: README (中文), README_EN, architecture, formats, recipe reference,
+  MCP guide, roadmap, prior-art notes on the 15-repo AI mechanical stack.
+- **CI** workflow for Linux/macOS/Windows: fmt, clippy, test, build.
+
+[0.1.0]: https://github.com/balongtan888/datielao-cad/releases/tag/v0.1.0
