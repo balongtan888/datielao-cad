@@ -1,6 +1,6 @@
 //! # datielao-core
 //!
-//! Lightweight, dependency-light building blocks of **DatieLao CAD**:
+//! Lightweight, dependency-light building blocks of **Mech3D CAD**:
 //!
 //! * [`format`] — content-first CAD file format detection
 //! * [`mesh`] — triangle mesh, bounding box, watertight check, mass properties

@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
-description = "`datielao` command line & MCP server for DatieLao CAD."
+description = "`datielao` command line & MCP server for Mech3D CAD."
 
 [[bin]]
 name = "datielao"

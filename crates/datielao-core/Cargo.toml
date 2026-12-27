@@ -5,7 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
-description = "Format detection, mesh I/O, STEP census and mass properties for DatieLao CAD."
+description = "Format detection, mesh I/O, STEP census and mass properties for Mech3D CAD."
 
 [dependencies]
 serde = { workspace = true }

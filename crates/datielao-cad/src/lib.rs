@@ -1,6 +1,6 @@
 //! # datielao-cad
 //!
-//! The B-rep engine bridge of **DatieLao CAD (打铁佬 CAD)**.
+//! The B-rep engine bridge of **Mech3D CAD (机械三维建模)**.
 //!
 //! * [`decode`] — native CAD decoding via the pure-Rust `cadmpeg` codecs
 //!   (SolidWorks `.sldprt`/`.sldasm`, CATIA V5 `.CATPart`/`.CATProduct`,

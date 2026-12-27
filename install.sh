@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# DatieLao CAD (datielao) one-line installer for Linux / macOS.
+# Mech3D CAD (datielao) one-line installer for Linux / macOS.
 #
 #   curl -fsSL https://raw.githubusercontent.com/balongtan888/datielao-cad/main/install.sh | bash
 #

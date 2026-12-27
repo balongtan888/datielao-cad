@@ -1,4 +1,4 @@
-# DatieLao CAD (datielao) installer for Windows (PowerShell 5.1+ / 7+).
+# Mech3D CAD (datielao) installer for Windows (PowerShell 5.1+ / 7+).
 #
 #   irm https://raw.githubusercontent.com/balongtan888/datielao-cad/main/install.ps1 | iex
 #
