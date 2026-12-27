@@ -223,14 +223,25 @@ pub fn detect_format(path: &Path) -> FileFormat {
             _ => FileFormat::ThreeMf,
         };
     }
-    if looks_like_ascii_stl(&head) {
-        return FileFormat::Stl;
-    }
-    if looks_like_binary_stl(&head) {
-        return FileFormat::Stl;
-    }
-    if looks_like_obj(&head) {
-        return FileFormat::Obj;
+    // Mesh sniffing only applies when the extension does not already name a
+    // native or exchange CAD format: SolidWorks/CATIA/NX files are binary
+    // containers whose bytes at offset 80 can accidentally look like an STL
+    // triangle count.
+    let ext_is_native = matches!(
+        ext.as_str(),
+        "sldprt" | "sldasm" | "catpart" | "catproduct" | "prt" | "ipt" | "iam" | "fcstd" | "3dm" | "sat" | "sab" | "smt"
+    );
+    if !ext_is_native {
+        if looks_like_ascii_stl(&head) {
+            return FileFormat::Stl;
+        }
+        let file_len = std::fs::metadata(path).map(|m| m.len()).unwrap_or(0);
+        if looks_like_binary_stl(&head, file_len) {
+            return FileFormat::Stl;
+        }
+        if looks_like_obj(&head) {
+            return FileFormat::Obj;
+        }
     }
 
     // --- extension fallback -------------------------------------------------
@@ -288,14 +299,15 @@ fn looks_like_ascii_stl(head: &[u8]) -> bool {
     trimmed.starts_with("solid") && (text.contains("facet") || text.contains("endsolid"))
 }
 
-fn looks_like_binary_stl(head: &[u8]) -> bool {
-    if head.len() < 84 {
+fn looks_like_binary_stl(head: &[u8], file_len: u64) -> bool {
+    if head.len() < 84 || head.starts_with(b"solid") {
         return false;
     }
     let n = u32::from_le_bytes([head[80], head[81], head[82], head[83]]) as u64;
-    // A binary STL is 84 + 50*n bytes; accept the header as a strong hint even
-    // when the tail was truncated by the 4 KiB prefix window.
-    n > 0 && (84 + 50 * n >= 84) && !head.starts_with(b"solid")
+    // A binary STL is exactly 84 + 50*n bytes. Requiring the exact size stops
+    // arbitrary binary containers (OLE .sldprt, .prt, archives) from being
+    // mistaken for STL just because bytes 80..84 are non-zero.
+    n > 0 && file_len == 84 + 50 * n
 }
 
 fn looks_like_obj(head: &[u8]) -> bool {

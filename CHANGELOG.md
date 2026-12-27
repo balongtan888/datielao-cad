@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 First public release: the "AI 时代的机械三维建模看图王".
 
+### Fixed
+
+- Format detection no longer mistakes binary SolidWorks / CATIA / NX files for
+  STL: binary STL sniffing now requires `file_size == 84 + 50 * triangles` and
+  is skipped for native CAD extensions (fixes `inspect` on `.SLDPRT`).
+
 ### Added
 
 - **CLI `datielao`** with subcommands:
