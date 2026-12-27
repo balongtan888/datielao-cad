@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "datielao": {
+      "command": "datielao",
+      "args": ["mcp"]
+    }
+  }
+}

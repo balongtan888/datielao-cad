@@ -1,0 +1,20 @@
+[package]
+name = "datielao-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "`datielao` command line & MCP server for DatieLao CAD."
+
+[[bin]]
+name = "datielao"
+path = "src/main.rs"
+
+[dependencies]
+datielao-core = { path = "../datielao-core" }
+datielao-cad = { path = "../datielao-cad" }
+anyhow = { workspace = true }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
