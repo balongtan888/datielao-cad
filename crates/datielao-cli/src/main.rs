@@ -1,4 +1,4 @@
-//! `datielao` — DatieLao CAD command line interface.
+//! `datielao` — Mech3D CAD command line interface.
 
 mod mcp;
 mod text;
@@ -18,7 +18,7 @@ use std::path::PathBuf;
 #[command(
     name = "datielao",
     version = VERSION,
-    about = "DatieLao CAD 打铁佬 CAD — AI-native mechanical 3D CAD CLI: inspect / measure / convert / compare / create"
+    about = "Mech3D CAD 机械三维建模 — AI-native mechanical 3D CAD CLI: inspect / measure / convert / compare / create"
 )]
 struct Cli {
     #[command(subcommand)]
