@@ -8,7 +8,7 @@
 
 ## Reporting a vulnerability
 
-DatieLao CAD parses untrusted binary CAD files and JSON recipes. If you find
+Mech3D CAD parses untrusted binary CAD files and JSON recipes. If you find
 a crash, out-of-bounds panics, excessive memory use, or any other security
 issue (including denial-of-service via crafted files), please report it
 privately via GitHub Security Advisories ("Report a vulnerability" in the

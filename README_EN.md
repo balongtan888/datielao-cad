@@ -1,4 +1,4 @@
-# DatieLao CAD — AI-Native Mechanical 3D CAD in Pure Rust
+# Mech3D CAD：机械三维建模
 
 > Read, measure, convert and parametrically model real mechanical CAD files without installing UG/NX, SolidWorks or CATIA. One pure-Rust binary — CLI + MCP server.
 
@@ -71,10 +71,7 @@ Fields: `center` (gear bottom-face centre), `axis` (extrusion axis), `module` (p
 ```json
 {
   "mcpServers": {
-    "datielao-cad": {
-      "command": "datielao",
-      "args": ["mcp"]
-    }
+    "datielao-cad": { "command": "datielao", "args": ["mcp"] }
   }
 }
 ```

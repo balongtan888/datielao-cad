@@ -1,6 +1,6 @@
-# 打铁佬 CAD：AI 机械三维建模
+# 机械三维建模：Mech3D CAD
 
-> DatieLao CAD — 纯 Rust 写的 AI 原生机械三维 CAD：免装 UG/SolidWorks/CATIA 直接看模、量模、转模，还能用 JSON 配方精确建模并导出 STEP。
+> Mech3D CAD — 纯 Rust 写的 AI 原生机械三维 CAD：免装 UG/SolidWorks/CATIA 直接看模、量模、转模，还能用 JSON 配方精确建模并导出 STEP。
 
 `datielao-cad` 是一个面向 AI 时代的机械三维建模工具链：一个二进制（`datielao`）同时提供 **命令行 CLI** 和 **MCP stdio 服务**，让 Claude/ChatGPT/豆包等 AI 助手可以直接读机械图纸、量尺寸、做参数化建模、自检结果。
 
@@ -155,4 +155,4 @@ Apache-2.0。测试样例 `plane_front_blind.SLDPRT` 来自 cadmpeg 语料库（
 
 - [cadmpeg](https://github.com/cadmpeg/cadmpeg)：纯 Rust 的 SolidWorks / CATIA / NX / STEP / IGES 原生解码与写出
 - [cad-kernel](https://crates.io/crates/cad-kernel)：纯 Rust B-rep 建模内核
-- [卖鱼佬 CAD](https://github.com/daugf2527/maiyulao-cad)：起名与「纯 Rust + MCP + CLI」产品形态的灵感来源
+- [卖鱼佬 CAD](https://github.com/daugf2527/maiyulao-cad)：纯 Rust + MCP + CLI 产品形态的灵感来源

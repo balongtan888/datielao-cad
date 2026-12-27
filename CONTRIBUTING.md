@@ -1,6 +1,6 @@
-# Contributing to DatieLao CAD
+# Contributing to Mech3D CAD
 
-Thanks for your interest! DatieLao CAD (打铁佬 CAD) is a pure-Rust,
+Thanks for your interest! Mech3D CAD (机械三维建模) is a pure-Rust,
 AI-native mechanical 3D CAD toolkit. Issues and pull requests are welcome.
 
 ## Ground rules
