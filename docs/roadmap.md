@@ -1,6 +1,6 @@
 # Roadmap
 
-DatieLao CAD 0.1.0 is the first public cut: a working pure-Rust CLI + MCP
+Mech3D CAD 0.1.0 is the first public cut: a working pure-Rust CLI + MCP
 server that reads STEP / IGES / SolidWorks / CATIA V5 / Siemens NX / mesh
 files, measures them exactly, tessellates and converts them, diffs revisions,
 and builds exact parametric parts from JSON recipes.
@@ -72,7 +72,7 @@ and builds exact parametric parts from JSON recipes.
 ## Non-goals
 
 - Writing proprietary native files (`.sldprt`, `.CATPart`, `.prt`) — these
-  formats are closed; DatieLao reads them and exports STEP/IGES.
+  formats are closed; Mech3D reads them and exports STEP/IGES.
 - C/C++ geometry kernel bindings (OpenCASCADE, Parasolid, ACIS). The project
   is pure Rust end to end.
 - CAM toolpath generation and FEA solving.

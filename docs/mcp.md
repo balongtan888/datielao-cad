@@ -37,7 +37,7 @@ If `datielao` is not on `PATH`, use an absolute path:
 Protocol support: `initialize` (protocol versions `2024-11-05`, `2025-03-26`,
 `2025-06-18`), `ping`, `tools/list`, `tools/call`, notifications
 (`notifications/initialized`, `notifications/cancelled`, ...). Server info:
-`name: datielao-cad`, `title: DatieLao CAD`.
+`name: datielao-cad`, `title: Mech3D CAD`.
 
 ## Tools
 
@@ -94,7 +94,7 @@ No arguments. Returns the recipe language description plus the worked example.
 
 ```
 → {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"demo","version":"0.1"}}}
-← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"datielao-cad","title":"DatieLao CAD","version":"0.1.0"},"instructions":"..."}}
+← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"datielao-cad","title":"Mech3D CAD","version":"0.1.0"},"instructions":"..."}}
 → {"jsonrpc":"2.0","method":"notifications/initialized"}
 → {"jsonrpc":"2.0","id":2,"method":"tools/list"}
 ← {"jsonrpc":"2.0","id":2,"result":{"tools":[...8 tools...]}}

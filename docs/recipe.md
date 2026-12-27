@@ -3,7 +3,7 @@
 A **recipe** is a small JSON document describing a mechanical part as a CSG /
 feature tree. `datielao create` (or the MCP tool `create_model`) evaluates it
 with the exact B-rep kernel and writes a real STEP file — plus an optional
-triangle mesh. This is the "text-to-CAD" surface of DatieLao CAD: an LLM can
+triangle mesh. This is the "text-to-CAD" surface of Mech3D CAD: an LLM can
 generate a recipe, and get back an editable, measurable, manufacturable solid.
 
 Get a machine-readable summary at any time:
@@ -66,7 +66,6 @@ cut with several tools is written as nested `union`s (see the example below).
 | `round` | `solid`, `edges`, `radius` | fillet/round the selected edges. `edges` is `"all"` (default) or a list of edge indices. Edge indices follow the kernel's edge order of `solid`; use `datielao inspect` on an intermediate STEP to discover them, or `"all"` for boxes. |
 | `translate` | `solid`, `by` | rigid translation by vector `by` |
 | `rotate` | `solid`, `origin`, `axis`, `angle_deg` | right-hand rotation about the line through `origin` along `axis`; angle in **degrees** |
-| `gear` | `center`, `axis`, `module`, `teeth`, `thickness`, `pressure_angle_deg`, `bore_radius` | full-depth involute spur gear, see below |
 
 ## Worked example: mounting plate
 

@@ -1,6 +1,6 @@
 # Architecture
 
-DatieLao CAD (打铁佬 CAD) is a three-layer Rust workspace. Each layer has a
+Mech3D CAD (机械三维建模) is a three-layer Rust workspace. Each layer has a
 single responsibility and a strict dependency direction:
 
 ```
