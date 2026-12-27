@@ -68,8 +68,8 @@ fn handle_message(msg: &Value) -> Option<Value> {
             ok(id, json!({
                 "protocolVersion": version,
                 "capabilities": { "tools": { "listChanged": false } },
-                "serverInfo": { "name": "datielao-cad", "title": "DatieLao CAD", "version": VERSION },
-                "instructions": "DatieLao CAD (打铁佬 CAD) — AI-native mechanical 3D CAD tools. Use inspect_model to understand a CAD file (STEP/IGES/SolidWorks .sldprt/.sldasm/CATIA V5 .CATPart/.CATProduct/Siemens NX .prt/STL/OBJ/PLY/3MF), measure_model for exact volume/area/bbox/mass, mesh_model or convert_model to export, compare_models for revision diffs, and create_model with a recipe (see get_recipe_schema) to build exact B-rep parts from JSON and export STEP/mesh. File paths may be absolute or relative to the server working directory."
+                "serverInfo": { "name": "datielao-cad", "title": "Mech3D CAD", "version": VERSION },
+                "instructions": "Mech3D CAD (机械三维建模) — AI-native mechanical 3D CAD tools. Use inspect_model to understand a CAD file (STEP/IGES/SolidWorks .sldprt/.sldasm/CATIA V5 .CATPart/.CATProduct/Siemens NX .prt/STL/OBJ/PLY/3MF), measure_model for exact volume/area/bbox/mass, mesh_model or convert_model to export, compare_models for revision diffs, and create_model with a recipe (see get_recipe_schema) to build exact B-rep parts from JSON and export STEP/mesh. File paths may be absolute or relative to the server working directory."
             }))
         }),
         "notifications/initialized" | "notifications/cancelled" | "notifications/progress" => None,
@@ -192,7 +192,7 @@ fn tools_list() -> Vec<Value> {
         ),
         tool(
             "create_model",
-            "Build an exact B-rep mechanical part from a JSON CSG/feature recipe (box, cylinder, cone, sphere, torus, square_prism, gear, union/cut/intersect, round/fillet, translate, rotate) and export STEP and optionally a triangle mesh. Call get_recipe_schema first for the recipe format. Returns volume, area, bbox, mass.",
+            "Build an exact B-rep mechanical part from a JSON CSG/feature recipe (box, cylinder, cone, sphere, torus, square_prism, union/cut/intersect, round/fillet, translate, rotate) and export STEP and optionally a triangle mesh. Call get_recipe_schema first for the recipe format. Returns volume, area, bbox, mass.",
             json!({
                 "type": "object",
                 "properties": {
@@ -209,7 +209,7 @@ fn tools_list() -> Vec<Value> {
         ),
         tool(
             "get_recipe_schema",
-            "Return the DatieLao CAD recipe language description (node types, fields, constraints) plus a complete worked example recipe.",
+            "Return the Mech3D CAD recipe language description (node types, fields, constraints) plus a complete worked example recipe.",
             json!({ "type": "object", "properties": {}, "additionalProperties": false }),
         ),
     ]
