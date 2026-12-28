@@ -91,13 +91,13 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          cargo build -p datielao-cli 2>&1 | tee build.log
+          cargo build -p mechanical3d-cli 2>&1 | tee build.log
       - name: Generate STEP test fixtures
         shell: bash
-        run: bash scripts/gen_fixtures.sh target/debug/datielao
+        run: bash scripts/gen_fixtures.sh target/debug/mechanical3d
       - name: Run MCP smoke script
         shell: bash
-        run: bash scripts/mcp_smoke.sh target/debug/datielao 2>&1 | tee test.log
+        run: bash scripts/mcp_smoke.sh target/debug/mechanical3d 2>&1 | tee test.log
       - name: Report failure as an issue
         if: failure() && github.event_name == 'push'
         shell: bash
