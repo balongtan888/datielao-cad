@@ -2,7 +2,7 @@
 
 `datielao mcp` runs a **Model Context Protocol** server over stdio
 (newline-delimited JSON-RPC 2.0 on stdin/stdout; logs go to stderr). Any MCP
-client — Claude Desktop, Claude Code, Cursor, Windsurf, or your own agent —
+client — Cursor, Windsurf, 豆包工作台, or your own agent —
 can then inspect, measure, convert, compare and *create* mechanical CAD
 models using natural language.
 

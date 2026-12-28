@@ -2,7 +2,7 @@
 
 > Mech3D CAD — 纯 Rust 写的 AI 原生机械三维 CAD：免装 UG/SolidWorks/CATIA 直接看模、量模、转模，还能用 JSON 配方精确建模并导出 STEP。
 
-`datielao-cad` 是一个面向 AI 时代的机械三维建模工具链：一个二进制（`datielao`）同时提供 **命令行 CLI** 和 **MCP stdio 服务**，让 Claude/ChatGPT/豆包等 AI 助手可以直接读机械图纸、量尺寸、做参数化建模、自检结果。
+`datielao-cad` 是一个面向 AI 时代的机械三维建模工具链：一个二进制（`datielao`）同时提供 **命令行 CLI** 和 **MCP stdio 服务**，让 ChatGPT / 豆包 / DeepSeek 等 AI 助手可以直接读机械图纸、量尺寸、做参数化建模、自检结果。
 
 ## 它解决什么问题
 
@@ -109,7 +109,7 @@ datielao mcp
 
 `datielao mcp` 是一个 stdio JSON-RPC MCP 服务器，协议版本支持 2024-11-05 / 2025-03-26 / 2025-06-18。
 
-在支持 MCP 的客户端（Claude Desktop、Cline、Cursor、豆包工作台等）中注册：
+在支持 MCP 的客户端（Cursor、Cline、豆包工作台等）中注册：
 
 ```json
 {
@@ -149,7 +149,7 @@ v0.2 计划：线性/圆周阵列、孔特征（沉头/沉孔）、倒角/抽壳
 
 ## 许可
 
-Apache-2.0。测试样例 `plane_front_blind.SLDPRT` 来自 cadmpeg 语料库（CC0，作者 Timothy Zalusky）；`box.stp` 来自 Alibre 样例（CC0）。
+采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE) —— MIT 风格授权，明确排除 Anthropic / Claude 及相关主体；属于源码可用（Source Available）协议，**不是 OSI 标准开源许可证**，也**不是 Non-Commercial 非商业协议**。测试样例 `plane_front_blind.SLDPRT` 来自 cadmpeg 语料库（CC0，作者 Timothy Zalusky）；`box.stp` 来自 Alibre 样例（CC0）。
 
 ## 致谢
 

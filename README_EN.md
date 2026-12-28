@@ -84,4 +84,4 @@ Inspired by the 15-repo "open-source mechanical engineering stack for AI" list b
 
 ## License
 
-Apache-2.0. Fixtures: `plane_front_blind.SLDPRT` from the cadmpeg corpus (CC0, Timothy Zalusky); `box.stp` from Alibre samples (CC0).
+Licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) — MIT-style terms for everyone except Anthropic / Claude and related Excluded Parties; source-available, not an OSI-approved open-source license and not a non-commercial license. Fixtures: `plane_front_blind.SLDPRT` from the cadmpeg corpus (CC0, Timothy Zalusky); `box.stp` from Alibre samples (CC0).

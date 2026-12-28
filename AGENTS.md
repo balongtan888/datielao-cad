@@ -1,7 +1,7 @@
 # AGENTS.md — notes for AI coding agents working on this repository
 
 Mech3D CAD (机械三维建模) is a pure-Rust, AI-native mechanical 3D CAD toolkit.
-This file tells AI agents (Claude Code, Cursor, Codex, ...) and human
+This file tells AI agents (Codex, Cursor, ...) and human
 maintainers how the project is organized and what the rules are.
 
 ## Repository map
