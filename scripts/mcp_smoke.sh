@@ -50,7 +50,8 @@ for need in ('inspect_model', 'measure_model', 'create_model', 'list_formats'):
 r3 = by_id[3]['result']
 assert r3['isError'] is False, r3
 body3 = json.loads(r3['content'][0]['text'])
-assert body3['format']['family'] in ('step', 'step_part21'), body3['format']
+assert body3['format'] == 'step', body3['format']
+assert body3['family'] == 'exchange', body3['family']
 for i in (4, 5):
     r = by_id[i]['result']
     assert r['isError'] is False, r
