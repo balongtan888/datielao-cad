@@ -12,4 +12,4 @@ description = "Format detection, mesh I/O, STEP census and mass properties for M
 serde = { workspace = true }
 anyhow = { workspace = true }
 zip = { version = "2", default-features = false, features = ["deflate"] }
-roxmltree = "0.20"
+roxmltree = "0.21"
