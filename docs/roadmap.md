@@ -28,8 +28,9 @@ and builds exact parametric parts from JSON recipes.
       thickness / optional bore), involute flanks sampled and extruded to exact
       B-rep STEP — see `examples/gear_spur.json`
 
-- [ ] Recipe: linear/circular patterns (`pattern_linear`, `pattern_polar`) so
-      bolt holes and flanges don't need hand-nested unions
+- [x] Recipe: linear/circular patterns (`pattern_linear`, `pattern_polar`) so
+      bolt holes and flanges don't need hand-nested unions — see
+      `examples/pattern_flange.json`
 - [ ] Recipe: shell/hollow, chamfer, holes as a first-class feature with
       countersink/counterbore
 - [ ] Recipe: `parameters` with simple expressions (e.g. `"t": 12`, `"hole_d": "t * 0.6"`)

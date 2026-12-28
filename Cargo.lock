@@ -406,7 +406,7 @@ dependencies = [
 
 [[package]]
 name = "datielao-cad"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "cad-kernel",
@@ -424,7 +424,7 @@ dependencies = [
 
 [[package]]
 name = "datielao-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -436,7 +436,7 @@ dependencies = [
 
 [[package]]
 name = "datielao-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "roxmltree 0.20.0",

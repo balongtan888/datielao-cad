@@ -125,6 +125,30 @@ pub enum Node {
         axis: [f64; 3],
         angle_deg: f64,
     },
+    /// Linear pattern: repeats `solid` `count` times, copy `k` translated by
+    /// `k * offset`, and unions the copies into one solid.
+    PatternLinear {
+        solid: Box<Node>,
+        count: usize,
+        offset: [f64; 3],
+    },
+    /// Circular pattern: repeats `solid` `count` times around the line through
+    /// `center` along `axis`, and unions the copies. With the default
+    /// `total_angle_deg = 360` the copies are evenly spaced over a full turn
+    /// (`step = 360 / count`); for a partial sweep copies span `0..=total_angle`
+    /// (`step = total_angle / (count - 1)`).
+    PatternPolar {
+        solid: Box<Node>,
+        center: [f64; 3],
+        axis: [f64; 3],
+        count: usize,
+        #[serde(default = "default_pattern_total_angle_deg")]
+        total_angle_deg: f64,
+    },
+}
+
+fn default_pattern_total_angle_deg() -> f64 {
+    360.0
 }
 
 /// Which edges a `round` applies to: `"all"` or a list of edge indices.
@@ -331,6 +355,34 @@ fn validate_node(n: &Node) -> Result<()> {
             non_zero(*axis, "axis")?;
             if !angle_deg.is_finite() {
                 bail!("angle_deg must be finite");
+            }
+        }
+        Node::PatternLinear {
+            solid,
+            count,
+            offset,
+        } => {
+            validate_node(solid)?;
+            if !(2..=500).contains(count) {
+                bail!("pattern_linear count must be between 2 and 500, got {count}");
+            }
+            non_zero(*offset, "offset")?;
+        }
+        Node::PatternPolar {
+            solid,
+            center,
+            axis,
+            count,
+            total_angle_deg,
+        } => {
+            validate_node(solid)?;
+            finite3(*center, "center")?;
+            non_zero(*axis, "axis")?;
+            if !(2..=500).contains(count) {
+                bail!("pattern_polar count must be between 2 and 500, got {count}");
+            }
+            if !(total_angle_deg.is_finite() && *total_angle_deg > 0.0 && *total_angle_deg <= 360.0) {
+                bail!("pattern_polar total_angle_deg must be in (0, 360], got {total_angle_deg}");
             }
         }
     }
@@ -554,6 +606,44 @@ fn build_node(n: &Node, rounds: &mut usize) -> Result<Brep> {
             let m = Rigid::turn(*origin, *axis, angle_deg.to_radians());
             Ok(b.moved(&m))
         }
+        Node::PatternLinear {
+            solid,
+            count,
+            offset,
+        } => {
+            let base = build_node(solid, rounds)?;
+            let mut acc = base.moved(&Rigid::identity());
+            for k in 1..*count {
+                let mut m = Rigid::identity();
+                let f = k as f64;
+                m.t = [offset[0] * f, offset[1] * f, offset[2] * f];
+                let copy = base.moved(&m);
+                acc = combined(&acc, &copy, Op::Union, 1e-7).map_err(kerr)?;
+            }
+            Ok(acc)
+        }
+        Node::PatternPolar {
+            solid,
+            center,
+            axis,
+            count,
+            total_angle_deg,
+        } => {
+            let base = build_node(solid, rounds)?;
+            let full_turn = (*total_angle_deg - 360.0).abs() <= 1e-9;
+            let step_deg = if full_turn {
+                total_angle_deg / *count as f64
+            } else {
+                total_angle_deg / (*count - 1) as f64
+            };
+            let mut acc = base.moved(&Rigid::identity());
+            for k in 1..*count {
+                let m = Rigid::turn(*center, *axis, (step_deg * k as f64).to_radians());
+                let copy = base.moved(&m);
+                acc = combined(&acc, &copy, Op::Union, 1e-7).map_err(kerr)?;
+            }
+            Ok(acc)
+        }
     }
 }
 
@@ -763,7 +853,7 @@ pub fn example_recipe() -> String {
 /// `get_recipe_schema` tool and `datielao recipe schema`).
 pub fn recipe_schema() -> serde_json::Value {
     serde_json::json!({
-        "title": "DatieLao CAD recipe v0.1",
+        "title": "Mech3D CAD recipe v0.2",
         "description": "A JSON CSG/feature tree. Units are millimetres. Every node is an object with an \"op\" tag. Booleans take nested nodes in \"a\" and \"b\"; \"cut\" subtracts \"b\" from \"a\".",
         "top_level": {
             "name": "optional part name",
@@ -782,7 +872,9 @@ pub fn recipe_schema() -> serde_json::Value {
             "union | cut | intersect": {"a": "node", "b": "node"},
             "round": {"solid": "node", "edges": "\"all\" or [edge indices]", "radius": "> 0"},
             "translate": {"solid": "node", "by": "[dx,dy,dz]"},
-            "rotate": {"solid": "node", "origin": "[x,y,z]", "axis": "[x,y,z]", "angle_deg": "degrees"}
+            "rotate": {"solid": "node", "origin": "[x,y,z]", "axis": "[x,y,z]", "angle_deg": "degrees"},
+            "pattern_linear": {"solid": "node", "count": "2..500", "offset": "[dx,dy,dz] per copy"},
+            "pattern_polar": {"solid": "node", "center": "[x,y,z]", "axis": "[x,y,z]", "count": "2..500", "total_angle_deg": "(0, 360], default 360 (full circle: step = total/count; partial sweep: step = total/(count-1))"}
         },
         "example": serde_json::from_str::<serde_json::Value>(&example_recipe()).unwrap_or(serde_json::Value::Null)
     })
@@ -791,4 +883,90 @@ pub fn recipe_schema() -> serde_json::Value {
 /// Unused helper kept for callers that just need default mesh write options.
 pub fn default_mesh_write_options() -> MeshWriteOptions {
     MeshWriteOptions::default()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn volume_of(recipe_json: &str) -> CreateOut {
+        let recipe = parse_recipe(recipe_json).expect("valid recipe");
+        create_from_recipe(&recipe, &CreateTargets::new()).expect("build recipe")
+    }
+
+    #[test]
+    fn pattern_linear_repeats_and_translates() {
+        let out = volume_of(
+            r#"{
+              "name": "strip",
+              "solid": {
+                "op": "pattern_linear",
+                "solid": {"op": "box", "min": [0,0,0], "max": [10,10,10]},
+                "count": 3,
+                "offset": [20, 0, 0]
+              }
+            }"#,
+        );
+        assert!((out.volume_mm3 - 3000.0).abs() < 1e-3, "volume {}", out.volume_mm3);
+        let bbox = out.bbox_mm.expect("bbox");
+        assert!((bbox[0][0] - 0.0).abs() < 1e-6);
+        assert!((bbox[1][0] - 50.0).abs() < 1e-6, "xmax {}", bbox[1][0]);
+    }
+
+    #[test]
+    fn pattern_polar_full_turn_spaces_copies_evenly() {
+        let out = volume_of(
+            r#"{
+              "name": "bolt_circle",
+              "solid": {
+                "op": "pattern_polar",
+                "solid": {"op": "cylinder", "base": [20,0,0], "axis": [0,0,1], "radius": 2, "height": 3},
+                "center": [0,0,0],
+                "axis": [0,0,1],
+                "count": 4
+              }
+            }"#,
+        );
+        let expected = 4.0 * std::f64::consts::PI * 4.0 * 3.0;
+        let err = (out.volume_mm3 - expected).abs() / expected;
+        assert!(err < 1e-5, "volume {} expected {expected}", out.volume_mm3);
+        let bbox = out.bbox_mm.expect("bbox");
+        assert!((bbox[1][0] - 22.0).abs() < 1e-4);
+        assert!((bbox[1][1] - 22.0).abs() < 1e-4);
+    }
+
+    #[test]
+    fn pattern_polar_partial_sweep_includes_endpoints() {
+        let out = volume_of(
+            r#"{
+              "name": "arc",
+              "solid": {
+                "op": "pattern_polar",
+                "solid": {"op": "box", "min": [10,-1,0], "max": [12,1,2]},
+                "center": [0,0,0],
+                "axis": [0,0,1],
+                "count": 3,
+                "total_angle_deg": 90
+              }
+            }"#,
+        );
+        // Copies at 0°, 45° and 90°: 3 disjoint 2×2×2 boxes.
+        assert!((out.volume_mm3 - 24.0).abs() < 1e-3, "volume {}", out.volume_mm3);
+        let bbox = out.bbox_mm.expect("bbox");
+        assert!((bbox[1][0] - 12.0).abs() < 1e-5);
+        assert!((bbox[1][1] - 12.0).abs() < 1e-5);
+    }
+
+    #[test]
+    fn pattern_validation_rejects_bad_counts() {
+        let bad = r#"{
+          "solid": {
+            "op": "pattern_linear",
+            "solid": {"op": "box", "min": [0,0,0], "max": [1,1,1]},
+            "count": 1,
+            "offset": [2, 0, 0]
+          }
+        }"#;
+        assert!(parse_recipe(bad).is_err());
+    }
 }

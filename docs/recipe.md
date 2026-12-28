@@ -66,6 +66,28 @@ cut with several tools is written as nested `union`s (see the example below).
 | `round` | `solid`, `edges`, `radius` | fillet/round the selected edges. `edges` is `"all"` (default) or a list of edge indices. Edge indices follow the kernel's edge order of `solid`; use `datielao inspect` on an intermediate STEP to discover them, or `"all"` for boxes. |
 | `translate` | `solid`, `by` | rigid translation by vector `by` |
 | `rotate` | `solid`, `origin`, `axis`, `angle_deg` | right-hand rotation about the line through `origin` along `axis`; angle in **degrees** |
+| `pattern_linear` | `solid`, `count`, `offset` | union of `count` (2–500) copies, copy `k` translated by `k · offset` — bolt rows / slots / repeated ribs |
+| `pattern_polar` | `solid`, `center`, `axis`, `count`, `total_angle_deg` | union of `count` (2–500) copies rotated about the line through `center` along `axis`. `total_angle_deg` defaults to `360` (full turn, step = `360 / count`); a partial sweep `(0, 360)` spans both endpoints (step = `total_angle / (count - 1)`) — bolt circles / flanges |
+
+### Patterns (`pattern_linear` / `pattern_polar`)
+
+Patterns repeat any nested `solid` node and union the copies into one solid, so
+they work both as positive features (bosses, fins) and as boolean tools (hole
+rows / bolt circles):
+
+```json
+{
+  "op": "pattern_polar",
+  "solid": { "op": "cylinder", "base": [45, 0, -1], "axis": [0, 0, 1], "radius": 5, "height": 40 },
+  "center": [0, 0, 0],
+  "axis": [0, 0, 1],
+  "count": 6
+}
+```
+
+A full example is `examples/pattern_flange.json`: a Ø120 × 15 flange with a
+Ø50 bore and six Ø10 holes on a Ø90 bolt circle, written with one
+`pattern_polar` instead of five hand-nested `union`s.
 
 ## Worked example: mounting plate
 
@@ -155,7 +177,7 @@ Helical / bevel / internal / planetary gears are on the roadmap.
 6. **Densities** (g/cm³): steel 7.85, stainless 7.93, cast iron 7.20,
    aluminium 2.70, titanium 4.51, brass 8.50, copper 8.96, POM 1.41, ABS 1.04.
 
-## Limits in v0.1
+## Limits in v0.2
 
 - Only `mm`; no parameters/expressions/variables (write concrete numbers).
 - No sketch/extrude/revolve/sweep/loft; the primitive set above plus booleans,

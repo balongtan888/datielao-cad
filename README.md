@@ -1,5 +1,9 @@
 # 机械三维建模：Mech3D CAD
 
+[![CI](https://github.com/balongtan888/datielao-cad/actions/workflows/ci.yml/badge.svg)](https://github.com/balongtan888/datielao-cad/actions/workflows/ci.yml)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+[![Rust](https://img.shields.io/badge/Rust-1.89%2B-orange.svg)](https://www.rust-lang.org/)
+
 > Mech3D CAD — 纯 Rust 写的 AI 原生机械三维 CAD：免装 UG/SolidWorks/CATIA 直接看模、量模、转模，还能用 JSON 配方精确建模并导出 STEP。
 
 `datielao-cad` 是一个面向 AI 时代的机械三维建模工具链：一个二进制（`datielao`）同时提供 **命令行 CLI** 和 **MCP stdio 服务**，让 ChatGPT / 豆包 / DeepSeek 等 AI 助手可以直接读机械图纸、量尺寸、做参数化建模、自检结果。
@@ -8,7 +12,7 @@
 
 - **不装商业软件也能看模**：原生解码 `.sldprt` / `.sldasm`（SolidWorks）、`.CATPart` / `.CATProduct`（CATIA V5）、`.prt`（Siemens NX）、`.step` / `.stp`、`.igs` / `.iges`，以及 STL/OBJ/PLY/3MF 网格。
 - **量得准**：基于 B-rep 的精确体积、表面积、包围盒、质心、分体质量；孔表（圆柱直径直方图）；STEP 头部与实体统计。
-- **能建模**：JSON recipe → 精确 B-rep → STEP。支持 box / cylinder / cone / sphere / torus / square_prism / **渐开线直齿圆柱齿轮 `gear`**，以及 union / cut / intersect / round（圆角）/ translate / rotate。
+- **能建模**：JSON recipe → 精确 B-rep → STEP。支持 box / cylinder / cone / sphere / torus / square_prism / **渐开线直齿圆柱齿轮 `gear`**，以及 union / cut / intersect / round（圆角）/ translate / rotate / **线性阵列 `pattern_linear`** / **圆周阵列 `pattern_polar`**。
 - **给 AI 用**：MCP 8 个工具（inspect / measure / mesh / convert / compare / create / list_formats / get_recipe_schema），AI 可以“建模 → 测量 → 校验 → 再改”闭环自检。
 - **全程纯 Rust**：无 OpenCASCADE、无 Python、无原生动态库，单文件可执行，跨 Linux / macOS / Windows。
 
@@ -56,6 +60,7 @@ datielao compare plate_v1.step plate_v2.step
 # 6. 参数化建模：内置示例安装板，或自己的 JSON 配方
 datielao create --example -o out/mounting_plate.step --mesh out/mounting_plate.stl
 datielao create --recipe examples/gear_spur.json -o out/gear.step
+datielao create --recipe examples/pattern_flange.json -o out/flange.step
 
 # 7. 启动 MCP 服务（供 AI 客户端调用）
 datielao mcp
@@ -136,7 +141,7 @@ crates/
   datielao-cad/    cadmpeg 解码、测量、网格化、对比、导出、JSON recipe 建模
   datielao-cli/    datielao 命令行 + MCP stdio 服务
 docs/              架构、格式、配方、MCP、路线图、借鉴清单
-examples/          示例配方（cube / flange / gear_spur）
+examples/          示例配方（cube / flange / pattern_flange / gear_spur）
 scripts/           测试脚本（MCP 冒烟、样例生成）
 tests/fixtures/    测试样例（STEP 文本样例 + 从 cadmpeg 语料库拉取的 SLDPRT）
 ```
@@ -144,7 +149,7 @@ tests/fixtures/    测试样例（STEP 文本样例 + 从 cadmpeg 语料库拉�
 ## 路线图
 
 v0.1 已实现：看图、测量、转格式、对比、参数化 CSG + 直齿齿轮建模、MCP 服务。
-v0.2 计划：线性/圆周阵列、孔特征（沉头/沉孔）、倒角/抽壳、参数表达式、GLB 导出、更省 token 的 `inspect --brief`。
+v0.2 迭代中（当前）：已加入线性阵列 `pattern_linear` 与圆周阵列 `pattern_polar`（支持螺栓孔圈、直线孔排，见 `examples/pattern_flange.json`）；下一步为孔特征（沉头/沉孔）、倒角/抽壳、参数表达式、GLB 导出、更省 token 的 `inspect --brief`。
 完整路线见 [docs/roadmap.md](docs/roadmap.md)。
 
 ## 许可

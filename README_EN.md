@@ -1,12 +1,16 @@
 # Mech3D CAD：机械三维建模
 
+[![CI](https://github.com/balongtan888/datielao-cad/actions/workflows/ci.yml/badge.svg)](https://github.com/balongtan888/datielao-cad/actions/workflows/ci.yml)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+[![Rust](https://img.shields.io/badge/Rust-1.89%2B-orange.svg)](https://www.rust-lang.org/)
+
 > Read, measure, convert and parametrically model real mechanical CAD files without installing UG/NX, SolidWorks or CATIA. One pure-Rust binary — CLI + MCP server.
 
 ## What it is
 
 - **Native CAD reading** via pure-Rust codecs: SolidWorks `.sldprt`/`.sldasm`, CATIA V5 `.CATPart`/`.CATProduct`, Siemens NX `.prt`, STEP AP203/214/242, IGES 5.3, plus STL / OBJ / PLY / 3MF meshes.
 - **Exact measurement** on the B-rep: volume, area, bounding box, centroid, per-body mass; hole table (cylinder diameter histogram); STEP header / entity census.
-- **Parametric modeling**: JSON recipe → exact B-rep → STEP. Nodes: box, cylinder, cone, sphere, torus, square_prism, **involute spur gear (`gear`)**, union/cut/intersect, round (fillet), translate, rotate.
+- **Parametric modeling**: JSON recipe → exact B-rep → STEP. Nodes: box, cylinder, cone, sphere, torus, square_prism, **involute spur gear (`gear`)**, union/cut/intersect, round (fillet), translate, rotate, **linear pattern (`pattern_linear`)** and **circular pattern (`pattern_polar`)**.
 - **AI-native**: `datielao mcp` exposes 8 MCP tools over stdio so an LLM can create → measure → verify → revise in a loop.
 - **Pure Rust, zero C/C++ dependencies**, single executable, Linux / macOS / Windows.
 

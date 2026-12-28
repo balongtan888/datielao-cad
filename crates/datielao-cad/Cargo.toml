@@ -5,6 +5,7 @@ edition.workspace = true
 rust-version.workspace = true
 license-file.workspace = true
 authors.workspace = true
+repository.workspace = true
 description = "B-rep engine bridge for Mech3D CAD: native CAD decoding (SolidWorks/CATIA/NX/STEP/IGES), measurement, tessellation, export and parametric modeling."
 
 [dependencies]
