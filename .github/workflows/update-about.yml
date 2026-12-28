@@ -1,0 +1,22 @@
+name: Update repository About
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ABOUT_TRIGGER.md'
+
+permissions:
+  contents: read
+
+jobs:
+  update-about:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update repository description
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO_DESCRIPTION: 'Mech3D CAD 机械三维建模 — 纯 Rust 的 AI 原生机械三维 CAD：读 STEP/IGES/SolidWorks/CATIA/NX，测量、网格、对比、JSON 配方建模并导出 STEP，CLI + MCP。'
+        run: |
+          gh api -X PATCH "repos/${{ github.repository }}" -f "description=$REPO_DESCRIPTION"
