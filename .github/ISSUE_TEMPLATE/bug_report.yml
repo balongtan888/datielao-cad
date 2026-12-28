@@ -1,5 +1,5 @@
 name: 🐛 Bug 报告
-description: 报告 Mech3D CAD 的一个可复现问题
+description: 报告 Mechanical 3D Modeling 的一个可复现问题
 labels: ["bug"]
 body:
   - type: textarea

@@ -1,4 +1,4 @@
-//! Capability table: what DatieLao CAD v0.1 can read and write, and with
+//! Capability table: what Mechanical 3D Modeling v0.1 can read and write, and with
 //! which engine / conformance tier.
 
 use serde::{Deserialize, Serialize};
@@ -106,7 +106,7 @@ pub fn supported_formats() -> Vec<FormatSupport> {
             family: "mesh".to_string(),
             read: true,
             write: true,
-            engine: "datielao-core".to_string(),
+            engine: "mechanical3d-core".to_string(),
             tier: "-".to_string(),
             note: "binary and ASCII STL".to_string(),
         },
@@ -117,7 +117,7 @@ pub fn supported_formats() -> Vec<FormatSupport> {
             family: "mesh".to_string(),
             read: true,
             write: true,
-            engine: "datielao-core".to_string(),
+            engine: "mechanical3d-core".to_string(),
             tier: "-".to_string(),
             note: "vertices + polygon faces (fan triangulated)".to_string(),
         },
@@ -128,7 +128,7 @@ pub fn supported_formats() -> Vec<FormatSupport> {
             family: "mesh".to_string(),
             read: true,
             write: true,
-            engine: "datielao-core".to_string(),
+            engine: "mechanical3d-core".to_string(),
             tier: "-".to_string(),
             note: "ASCII PLY".to_string(),
         },
@@ -139,7 +139,7 @@ pub fn supported_formats() -> Vec<FormatSupport> {
             family: "mesh".to_string(),
             read: true,
             write: true,
-            engine: "datielao-core".to_string(),
+            engine: "mechanical3d-core".to_string(),
             tier: "-".to_string(),
             note: "ZIP package, build transforms and unit conversion".to_string(),
         },

@@ -1,8 +1,8 @@
 # Supported formats (v0.1)
 
-Mech3D CAD (机械三维建模) reads and converts mechanical CAD files with a pure
+Mechanical 3D Modeling (机械三维建模) reads and converts mechanical CAD files with a pure
 Rust pipeline. This page describes each format, what is decoded, the engine,
-and the conformance tier reported by `datielao formats`.
+and the conformance tier reported by `mechanical3d formats`.
 
 ## Read / write matrix
 
@@ -13,10 +13,10 @@ and the conformance tier reported by `datielao formats`.
 | SolidWorks part / assembly | `.sldprt` `.sldasm` | ✓ | – | cadmpeg |
 | CATIA V5 part / product | `.CATPart` `.CATProduct` | ✓ | – | cadmpeg |
 | Siemens NX part | `.prt` | ✓ | – | cadmpeg |
-| STL (binary / ASCII) | `.stl` | ✓ | ✓ | datielao-core |
-| OBJ | `.obj` | ✓ | ✓ | datielao-core |
-| PLY (ASCII) | `.ply` | ✓ | ✓ | datielao-core |
-| 3MF | `.3mf` | ✓ | ✓ | datielao-core |
+| STL (binary / ASCII) | `.stl` | ✓ | ✓ | mechanical3d-core |
+| OBJ | `.obj` | ✓ | ✓ | mechanical3d-core |
+| PLY (ASCII) | `.ply` | ✓ | ✓ | mechanical3d-core |
+| 3MF | `.3mf` | ✓ | ✓ | mechanical3d-core |
 
 ## Conformance tiers
 
@@ -33,7 +33,7 @@ format (higher = more exact information preserved):
 
 ## Format detection
 
-`datielao-core::format` detects formats content-first: a magic-number check
+`mechanical3d-core::format` detects formats content-first: a magic-number check
 runs before the extension fallback, so a misnamed `.step` that is really binary
 STL (or a `.SLDPRT` that starts with the OLE header) is identified correctly.
 Binary STL sniffing requires `file_size == 84 + 50 * triangles` and is skipped

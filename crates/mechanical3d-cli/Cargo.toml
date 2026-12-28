@@ -1,20 +1,20 @@
 [package]
-name = "datielao-cli"
+name = "mechanical3d-cli"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license-file.workspace = true
 authors.workspace = true
 repository.workspace = true
-description = "`datielao` command line & MCP server for Mech3D CAD."
+description = "`mechanical3d` command line & MCP server for Mechanical 3D Modeling."
 
 [[bin]]
-name = "datielao"
+name = "mechanical3d"
 path = "src/main.rs"
 
 [dependencies]
-datielao-core = { path = "../datielao-core" }
-datielao-cad = { path = "../datielao-cad" }
+mechanical3d-core = { path = "../mechanical3d-core" }
+mechanical3d-cad = { path = "../mechanical3d-cad" }
 anyhow = { workspace = true }
 clap = { workspace = true }
 serde = { workspace = true }

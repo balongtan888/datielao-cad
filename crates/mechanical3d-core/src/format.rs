@@ -14,7 +14,7 @@ pub enum FormatFamily {
     Mesh,
     /// Native parametric CAD files (SolidWorks, CATIA, NX, ...).
     Native,
-    /// DatieLao intermediate JSON.
+    /// Mechanical 3D Modeling intermediate JSON.
     Cadir,
     /// Not recognized.
     Unknown,
@@ -94,7 +94,7 @@ impl FileFormat {
             Self::Rhino => "Rhino 3DM (.3dm)",
             Self::Sat => "ACIS SAT (.sat)",
             Self::Acis => "ACIS SAB/SMT (.sab/.smt)",
-            Self::Cadir => "DatieLao CADIR JSON (.cadir.json)",
+            Self::Cadir => "Mechanical 3D Modeling CADIR JSON (.cadir.json)",
             Self::Unknown => "unknown",
         }
     }
@@ -147,7 +147,7 @@ impl FileFormat {
     }
 
     /// True when the file is a triangle mesh format understood natively by
-    /// `datielao-core` without the B-rep engine.
+    /// `mechanical3d-core` without the B-rep engine.
     pub const fn is_mesh(self) -> bool {
         matches!(self, Self::Stl | Self::Obj | Self::Ply | Self::ThreeMf)
     }

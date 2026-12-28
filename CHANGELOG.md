@@ -1,8 +1,15 @@
-# Mech3D CAD 机械三维建模 — annotated changelog
+# Mechanical 3D Modeling 机械三维建模 — annotated changelog
 
 All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.2.1] - 2026-12-28
+
+### Changed
+
+- Project renamed to **机械三维建模 / Mechanical 3D Modeling**; CLI binary renamed to `mechanical3d`, crates renamed to `mechanical3d-core`, `mechanical3d-cad`, `mechanical3d-cli`, and all crate metadata, install scripts, MCP server identity, STL/STEP headers and documentation updated to match.
+- Repository URL updated to `https://github.com/balongtan888/mechanical-3d-modeling`; version bumped to 0.2.1.
 
 ## [0.2.0] - 2026-12-28
 
@@ -31,7 +38,7 @@ First public release: the "AI 时代的机械三维建模看图王".
 
 ### Changed
 
-- Project display name set to **机械三维建模 / Mech3D CAD** (Chinese / English).
+- Project display name set to **机械三维建模 / Mechanical 3D Modeling** (Chinese / English).
 
 ### Fixed
 
@@ -41,7 +48,7 @@ First public release: the "AI 时代的机械三维建模看图王".
 
 ### Added
 
-- **CLI `datielao`** with subcommands:
+- **CLI `mechanical3d`** with subcommands:
   - `inspect` — format, STEP header & entity census, topology counts, surface
     kinds, cylinder diameters (hole table), per-body volumes, bbox, diagnostics
   - `measure` — exact B-rep volume / area / bbox / per-body mass & centroid, or
@@ -52,7 +59,7 @@ First public release: the "AI 时代的机械三维建模看图王".
   - `formats` — capability table
   - `recipe schema|example`, `version`
   - `mcp` — MCP stdio server
-- **MCP server** (`datielao mcp`) with 8 tools: `list_formats`, `inspect_model`,
+- **MCP server** (`mechanical3d mcp`) with 8 tools: `list_formats`, `inspect_model`,
   `measure_model`, `mesh_model`, `convert_model`, `compare_models`,
   `create_model`, `get_recipe_schema`.
 - **Native CAD decoding** via pure-Rust `cadmpeg` codecs:
@@ -60,7 +67,7 @@ First public release: the "AI 时代的机械三维建模看图王".
   - CATIA V5 `.CATPart` / `.CATProduct` (L3)
   - Siemens NX `.prt` (L3)
   - STEP Part 21 (L8), IGES (L9)
-- **Mesh I/O** in `datielao-core`: binary + ASCII STL, OBJ, ASCII PLY, 3MF
+- **Mesh I/O** in `mechanical3d-core`: binary + ASCII STL, OBJ, ASCII PLY, 3MF
   (with build transforms and unit conversion).
 - **STEP census**: lightweight Part 21 entity/header parser, cylinder-diameter
   histogram, product names, assembly links, length unit.
@@ -74,4 +81,4 @@ First public release: the "AI 时代的机械三维建模看图王".
   MCP guide, roadmap, prior-art notes on the 15-repo AI mechanical stack.
 - **CI** workflow for Linux/macOS/Windows: fmt, clippy, test, build.
 
-[0.1.0]: https://github.com/balongtan888/datielao-cad/releases/tag/v0.1.0
+[0.1.0]: https://github.com/balongtan888/mechanical-3d-modeling/releases/tag/v0.1.0

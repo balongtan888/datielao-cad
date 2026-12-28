@@ -1,12 +1,12 @@
 [package]
-name = "datielao-core"
+name = "mechanical3d-core"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license-file.workspace = true
 authors.workspace = true
 repository.workspace = true
-description = "Format detection, mesh I/O, STEP census and mass properties for Mech3D CAD."
+description = "Format detection, mesh I/O, STEP census and mass properties for Mechanical 3D Modeling."
 
 [dependencies]
 serde = { workspace = true }

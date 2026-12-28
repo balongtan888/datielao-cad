@@ -1,15 +1,15 @@
 [package]
-name = "datielao-cad"
+name = "mechanical3d-cad"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license-file.workspace = true
 authors.workspace = true
 repository.workspace = true
-description = "B-rep engine bridge for Mech3D CAD: native CAD decoding (SolidWorks/CATIA/NX/STEP/IGES), measurement, tessellation, export and parametric modeling."
+description = "B-rep engine bridge for Mechanical 3D Modeling: native CAD decoding (SolidWorks/CATIA/NX/STEP/IGES), measurement, tessellation, export and parametric modeling."
 
 [dependencies]
-datielao-core = { path = "../datielao-core" }
+mechanical3d-core = { path = "../mechanical3d-core" }
 anyhow = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }

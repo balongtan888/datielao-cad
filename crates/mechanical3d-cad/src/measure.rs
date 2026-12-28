@@ -147,13 +147,13 @@ pub fn measure_decoded(decoded: &DecodedModel, density_g_cm3: Option<f64>) -> Re
 /// Measures any supported file: B-rep files use exact B-rep measurement,
 /// mesh files use triangle-mesh mass properties.
 pub fn measure_path(path: &std::path::Path, density_g_cm3: Option<f64>) -> Result<(String, MeasureOut)> {
-    use datielao_core::detect_format;
+    use mechanical3d_core::detect_format;
     let fmt = detect_format(path);
-    if fmt == datielao_core::FileFormat::Unknown {
+    if fmt == mechanical3d_core::FileFormat::Unknown {
         anyhow::bail!("unrecognized CAD format: {}", path.display());
     }
     if fmt.is_mesh() {
-        let mesh = datielao_core::read_mesh_as(path, fmt)?;
+        let mesh = mechanical3d_core::read_mesh_as(path, fmt)?;
         let mp = mesh.mass_properties(density_g_cm3.unwrap_or(1.0));
         let bounds = mesh.bounds();
         let bbox_mm = bounds.map(|b| BBoxOut {

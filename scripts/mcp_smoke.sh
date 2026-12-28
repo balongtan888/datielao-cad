@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# End-to-end smoke test of the Mech3D CAD MCP stdio server.
+# End-to-end smoke test of the Mechanical 3D Modeling MCP stdio server.
 #
-# Usage: scripts/mcp_smoke.sh [path/to/datielao]
+# Usage: scripts/mcp_smoke.sh [path/to/mechanical3d]
 # Exits 0 when initialize, tools/list and the tool calls below succeed.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-BIN="${1:-${DATIELAO_BIN:-$ROOT/target/debug/datielao}}"
+BIN="${1:-${MECHANICAL3D_BIN:-$ROOT/target/debug/mechanical3d}}"
 if [ ! -x "$BIN" ]; then
-  BIN="$ROOT/target/release/datielao"
+  BIN="$ROOT/target/release/mechanical3d"
 fi
 if [ ! -x "$BIN" ]; then
-  echo "datielao binary not found; run: cargo build -p datielao-cli" >&2
+  echo "mechanical3d binary not found; run: cargo build -p mechanical3d-cli" >&2
   exit 1
 fi
 
@@ -43,7 +43,7 @@ lines = [json.loads(l) for l in open(sys.argv[1], encoding='utf-8') if l.strip()
 by_id = {m.get('id'): m for m in lines if 'id' in m}
 init = by_id[1]['result']
 assert init['protocolVersion'] == '2025-06-18', init
-assert init['serverInfo']['name'] == 'datielao-cad', init['serverInfo']
+assert init['serverInfo']['name'] == 'mechanical3d-cad', init['serverInfo']
 tools = [t['name'] for t in by_id[2]['result']['tools']]
 for need in ('inspect_model', 'measure_model', 'create_model', 'list_formats'):
     assert need in tools, tools

@@ -1,20 +1,20 @@
-# Mech3D CAD (datielao) installer for Windows (PowerShell 5.1+ / 7+).
+# Mechanical 3D Modeling (mechanical3d) installer for Windows (PowerShell 5.1+ / 7+).
 #
-#   irm https://raw.githubusercontent.com/balongtan888/datielao-cad/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/balongtan888/mechanical-3d-modeling/main/install.ps1 | iex
 #
 # Environment overrides:
-#   $env:DATIELAO_VERSION = "v0.1.0"     install a specific release tag
-#   $env:DATIELAO_INSTALL = "C:\bin"     install directory (default: $env:LOCALAPPDATA\Programs\datielao)
-#   $env:DATIELAO_FROM_SOURCE = "1"      build from source with cargo
+#   $env:MECHANICAL3D_VERSION = "v0.1.0"     install a specific release tag
+#   $env:MECHANICAL3D_INSTALL = "C:\bin"     install directory (default: $env:LOCALAPPDATA\Programs\mechanical3d)
+#   $env:MECHANICAL3D_FROM_SOURCE = "1"      build from source with cargo
 $ErrorActionPreference = "Stop"
 
-$Repo = if ($env:DATIELAO_REPO) { $env:DATIELAO_REPO } else { "balongtan888/datielao-cad" }
-$Version = if ($env:DATIELAO_VERSION) { $env:DATIELAO_VERSION } else { "latest" }
-$InstallDir = if ($env:DATIELAO_INSTALL) { $env:DATIELAO_INSTALL } else { Join-Path $env:LOCALAPPDATA "Programs\datielao" }
-$Bin = "datielao.exe"
+$Repo = if ($env:MECHANICAL3D_REPO) { $env:MECHANICAL3D_REPO } else { "balongtan888/mechanical-3d-modeling" }
+$Version = if ($env:MECHANICAL3D_VERSION) { $env:MECHANICAL3D_VERSION } else { "latest" }
+$InstallDir = if ($env:MECHANICAL3D_INSTALL) { $env:MECHANICAL3D_INSTALL } else { Join-Path $env:LOCALAPPDATA "Programs\mechanical3d" }
+$Bin = "mechanical3d.exe"
 
-function Info($msg) { Write-Host "[datielao] $msg" -ForegroundColor Cyan }
-function Fail($msg) { Write-Host "[datielao] $msg" -ForegroundColor Red; exit 1 }
+function Info($msg) { Write-Host "[mechanical3d] $msg" -ForegroundColor Cyan }
+function Fail($msg) { Write-Host "[mechanical3d] $msg" -ForegroundColor Red; exit 1 }
 
 $arch = if ([Environment]::Is64BitOperatingSystem) {
     if ($env:PROCESSOR_ARCHITECTURE -eq "ARM64" -or $env:PROCESSOR_ARCHITEW6432 -eq "ARM64") { "aarch64" } else { "x86_64" }
@@ -22,19 +22,19 @@ $arch = if ([Environment]::Is64BitOperatingSystem) {
 
 New-Item -ItemType Directory -Force -Path $InstallDir | Out-Null
 
-if ($env:DATIELAO_FROM_SOURCE -eq "1") {
+if ($env:MECHANICAL3D_FROM_SOURCE -eq "1") {
     if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) { Fail "cargo not found; install Rust from https://rustup.rs first" }
     Info "building from source (cargo install --git https://github.com/$Repo)"
-    cargo install --git "https://github.com/$Repo" --bin datielao --root (Split-Path $InstallDir) --locked
+    cargo install --git "https://github.com/$Repo" --bin mechanical3d --root (Split-Path $InstallDir) --locked
 } else {
     if ($Version -eq "latest") {
-        $Asset = "datielao-windows-$arch.zip"
+        $Asset = "mechanical3d-windows-$arch.zip"
         $Url = "https://github.com/$Repo/releases/latest/download/$Asset"
     } else {
-        $Asset = "datielao-$Version-windows-$arch.zip"
+        $Asset = "mechanical3d-$Version-windows-$arch.zip"
         $Url = "https://github.com/$Repo/releases/download/$Version/$Asset"
     }
-    $Tmp = Join-Path ([IO.Path]::GetTempPath()) ("datielao-" + [Guid]::NewGuid().ToString("N"))
+    $Tmp = Join-Path ([IO.Path]::GetTempPath()) ("mechanical3d-" + [Guid]::NewGuid().ToString("N"))
     New-Item -ItemType Directory -Force -Path $Tmp | Out-Null
     try {
         Info "downloading $Url"
@@ -47,7 +47,7 @@ if ($env:DATIELAO_FROM_SOURCE -eq "1") {
         } catch {
             Info "no prebuilt release asset found; falling back to building from source"
             if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) { Fail "cargo not found; install Rust from https://rustup.rs first" }
-            cargo install --git "https://github.com/$Repo" --bin datielao --root (Split-Path $InstallDir) --locked
+            cargo install --git "https://github.com/$Repo" --bin mechanical3d --root (Split-Path $InstallDir) --locked
         }
     } finally {
         Remove-Item -Recurse -Force $Tmp -ErrorAction SilentlyContinue
@@ -61,4 +61,4 @@ if (($userPath -split ';') -notcontains $InstallDir) {
 }
 
 Info "installed: $(& (Join-Path $InstallDir $Bin) version 2>$null)"
-Info "try: datielao formats; datielao create --example -o mounting_plate.step --mesh mounting_plate.stl"
+Info "try: mechanical3d formats; mechanical3d create --example -o mounting_plate.step --mesh mounting_plate.stl"

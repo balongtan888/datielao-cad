@@ -5,7 +5,7 @@ use crate::decode::DecodedModel;
 use anyhow::Result;
 use cadmpeg_ir::ids::FaceId;
 use cadmpeg_tessellate::{Options, Tessellator};
-use datielao_core::Mesh;
+use mechanical3d_core::Mesh;
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 

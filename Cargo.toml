@@ -1,18 +1,18 @@
 [workspace]
 resolver = "2"
 members = [
-    "crates/datielao-core",
-    "crates/datielao-cad",
-    "crates/datielao-cli",
+    "crates/mechanical3d-core",
+    "crates/mechanical3d-cad",
+    "crates/mechanical3d-cli",
 ]
 
 [workspace.package]
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
 rust-version = "1.89"
 license-file = "LICENSE"
 authors = ["JX MAKER"]
-repository = "https://github.com/balongtan888/datielao-cad"
+repository = "https://github.com/balongtan888/mechanical-3d-modeling"
 
 [workspace.dependencies]
 anyhow = "1"

@@ -342,7 +342,7 @@ mod tests {
     const SAMPLE: &str = r#"ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('STEP AP214','mechanical design'),'2;1');
-FILE_NAME('demo.step','2026-12-27T10:00:00',('Alice','Bob'),('JX MAKER'),'datielao 0.1','datielao-cad','');
+FILE_NAME('demo.step','2026-12-27T10:00:00',('Alice','Bob'),('JX MAKER'),'mechanical3d 0.1','mechanical3d-cad','');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;
 DATA;

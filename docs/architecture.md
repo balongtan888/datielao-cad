@@ -1,23 +1,23 @@
 # Architecture
 
-Mech3D CAD (机械三维建模) is a three-layer Rust workspace. Each layer has a
+Mechanical 3D Modeling (机械三维建模) is a three-layer Rust workspace. Each layer has a
 single responsibility and a strict dependency direction:
 
 ```
-datielao-cli  ──▶  datielao-cad  ──▶  datielao-core
+mechanical3d-cli  ──▶  mechanical3d-cad  ──▶  mechanical3d-core
 (CLI + MCP)        (B-rep engine)      (formats, meshes, math)
 ```
 
 ```
-datielao-cad/
+mechanical3d-cad/
 ├── Cargo.toml                     workspace root
 ├── crates/
-│   ├── datielao-core/             no CAD-kernel dependency, fast to build
+│   ├── mechanical3d-core/             no CAD-kernel dependency, fast to build
 │   │   ├── format.rs              magic-number + extension detection
 │   │   ├── mesh.rs                Mesh, BBox, mass properties (inertia tensor)
 │   │   ├── mesh_io.rs             STL (bin/ascii), OBJ, PLY, 3MF read/write
 │   │   └── step_census.rs         lightweight STEP Part 21 census
-│   ├── datielao-cad/
+│   ├── mechanical3d-cad/
 │   │   ├── decode.rs              cadmpeg decode, container inspection, B-rep encode
 │   │   ├── measure.rs             exact B-rep measurement, mesh measurement
 │   │   ├── tessellate.rs          B-rep → triangle mesh (cadmpeg Tessellator)
@@ -26,7 +26,7 @@ datielao-cad/
 │   │   ├── export.rs              format conversion dispatcher
 │   │   ├── recipe.rs              JSON CSG recipe → cad-kernel B-rep → STEP/mesh
 │   │   └── formats.rs             capability table
-│   └── datielao-cli/
+│   └── mechanical3d-cli/
 │       ├── main.rs                clap subcommands
 │       ├── text.rs                human-readable output
 │       └── mcp.rs                 MCP stdio server (JSON-RPC 2.0)
@@ -41,7 +41,7 @@ datielao-cad/
 ```
 file bytes
    │
-   ├─ datielao-core::format::detect_path()      extension + magic number
+   ├─ mechanical3d-core::format::detect_path()      extension + magic number
    │
    ▼
 cadmpeg InputCatalog::with_builtins()
@@ -54,7 +54,7 @@ cadmpeg InputCatalog::with_builtins()
 ┌───────────────────────┬──────────────────────────────┐
 │ exact B-rep available │ mesh-only file (STL/OBJ/…)   │
 ├───────────────────────┼──────────────────────────────┤
-│ Measurer::measure    │ datielao_core::mesh_io::read │
+│ Measurer::measure    │ mechanical3d_core::mesh_io::read │
 │ Tessellator::faces   │ Mesh + mass_properties       │
 │ encoder → STEP/IGES  │                              │
 └───────────────────────┴──────────────────────────────┘
@@ -64,7 +64,7 @@ cadmpeg InputCatalog::with_builtins()
   boundary-representation geometry; `Measurer` gives exact volume, area,
   centroid and per-face information; `Tessellator` produces triangle meshes
   for STL/OBJ/PLY/3MF export.
-- **Mesh path** (STL, OBJ, PLY, 3MF): `datielao-core` parses the mesh and
+- **Mesh path** (STL, OBJ, PLY, 3MF): `mechanical3d-core` parses the mesh and
   computes mass properties by tetrahedron integration (signed volume, surface
   area, centroid, inertia tensor). Meshes cannot be turned into STEP.
 - **Container path**: files that decode as metadata/feature structure without

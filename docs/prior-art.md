@@ -1,6 +1,6 @@
 # Prior art & inspiration (借鉴与同类项目)
 
-Mech3D CAD is an independent pure-Rust project, but it stands on the
+Mechanical 3D Modeling is an independent pure-Rust project, but it stands on the
 shoulders of the open-source mechanical-engineering ecosystem. This page lists
 the projects that inspired its design and tells you exactly *what* we borrow
 from each — and what is different here.
@@ -10,11 +10,11 @@ The list was compiled from Zzaro's thread
 (15 GitHub repos that turn an AI coding agent into a mechanical-engineering
 assistant), plus the codec stack we build on.
 
-## Direct inspiration for Mech3D CAD
+## Direct inspiration for Mechanical 3D Modeling
 
-| Project | What it is | What we borrow | What is different in Mech3D CAD |
+| Project | What it is | What we borrow | What is different in Mechanical 3D Modeling |
 | ------- | ---------- | -------------- | --------------------------------- |
-| [solidcraft](https://github.com/tangency-labs/solidcraft) | Open-source parametric CAD engine in Rust with MCP support for AI agents | Same bet: Rust + parametric modeling + MCP as the AI interface; "preserve the editable parametric source" | Mech3D focuses on **reading the files engineers already have** (SolidWorks / CATIA V5 / NX / STEP / IGES) and on an LLM-friendly declarative JSON recipe, plus revision diffing (`compare`) |
+| [solidcraft](https://github.com/tangency-labs/solidcraft) | Open-source parametric CAD engine in Rust with MCP support for AI agents | Same bet: Rust + parametric modeling + MCP as the AI interface; "preserve the editable parametric source" | Mechanical 3D Modeling focuses on **reading the files engineers already have** (SolidWorks / CATIA V5 / NX / STEP / IGES) and on an LLM-friendly declarative JSON recipe, plus revision diffing (`compare`) |
 | [CadQuery](https://github.com/CadQuery/cadquery) | Python-scripted parametric CAD that exports STEP | "Code is the CAD model": text → exact STEP | Recipe JSON instead of Python — no interpreter, runs as a single Rust binary, callable over MCP |
 | [build123d](https://github.com/build123d/build123d) | Python builder API for mechanical parts (shafts, bearing seats, mounting plates) | The vocabulary of engineering features (plate, boss, bore, hole patterns) drives `examples/` and the roadmap | Pure Rust, one self-contained binary |
 | [cq_gears](https://github.com/meadiode/cq_gears) | Parametric helical, bevel, herringbone gears and planetary gearsets (Python) | Inspiration for **parametric gears** as first-class recipe ops (involute spur gear implemented as recipe op `gear`, see `docs/recipe.md` and `examples/gear_spur.json`); helical/bevel/planetary on the roadmap | Native Rust geometry in the same recipe language as the rest of the part — a gear can be boolean-unioned, cut and measured directly |
@@ -25,7 +25,7 @@ assistant), plus the codec stack we build on.
 
 ## Simulation, visualization, CAM (roadmap & interop)
 
-| Project | What it is | How it connects to Mech3D CAD |
+| Project | What it is | How it connects to Mechanical 3D Modeling |
 | ------- | ---------- | ------------------------------- |
 | [Three.js](https://github.com/mrdoob/three.js) | WebGL 3D for interactive mechanical animations | Exported meshes (STL/OBJ/PLY/3MF) load directly; **GLB/glTF export** is on the v0.3 roadmap for one-file Three.js scenes |
 | [CalculiX](https://github.com/Dhondtguido/CalculiX) | Open-source FEM solver (deformation, stress) | Exact B-rep measure + STEP export feed a CalculiX/FEA hand-off (roadmap: stress budget checks) |
@@ -43,7 +43,7 @@ The thread ends with the part that matters most for an AI-era CAD tool:
 > persistent project instructions, automated geometry checks, independent code
 > review, correction loops."
 
-Mech3D CAD is built around that loop:
+Mechanical 3D Modeling is built around that loop:
 
 1. **Persistent project instructions** — `AGENTS.md` at the repository root
    tells any coding agent how the codebase is organized and what the rules are.
@@ -62,12 +62,12 @@ Native SolidWorks / CATIA V5 / Siemens NX / STEP / IGES decoding is provided
 by the pure-Rust [cadmpeg](https://github.com/cadmpeg/cadmpeg) codec stack
 (Apache-2.0); exact parametric modeling uses
 [cad-kernel](https://crates.io/crates/cad-kernel) (MIT OR Apache-2.0).
-Mech3D CAD is the orchestration layer: CLI, MCP server, recipe language,
+Mechanical 3D Modeling is the orchestration layer: CLI, MCP server, recipe language,
 measurement/diff reports and the agent-oriented output contract.
 
 ## Attribution
 
 All third-party names and projects are the property of their respective
-owners. Links are provided for reference; Mech3D CAD does not include code
+owners. Links are provided for reference; Mechanical 3D Modeling does not include code
 from these projects (except the two crates listed as dependencies in
 `Cargo.toml` and the CC0 test fixtures credited in `tests/fixtures/README.md`).

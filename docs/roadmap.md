@@ -1,13 +1,13 @@
 # Roadmap
 
-Mech3D CAD 0.1.0 is the first public cut: a working pure-Rust CLI + MCP
+Mechanical 3D Modeling 0.1.0 is the first public cut: a working pure-Rust CLI + MCP
 server that reads STEP / IGES / SolidWorks / CATIA V5 / Siemens NX / mesh
 files, measures them exactly, tessellates and converts them, diffs revisions,
 and builds exact parametric parts from JSON recipes.
 
 ## v0.1 (shipped)
 
-- [x] Workspace: `datielao-core` / `datielao-cad` / `datielao-cli`
+- [x] Workspace: `mechanical3d-core` / `mechanical3d-cad` / `mechanical3d-cli`
 - [x] `inspect`, `measure`, `convert`, `mesh`, `compare`, `create`, `formats`,
       `recipe schema|example`, `mcp`, `version`
 - [x] MCP stdio server with 8 tools
@@ -34,7 +34,7 @@ and builds exact parametric parts from JSON recipes.
 - [ ] Recipe: shell/hollow, chamfer, holes as a first-class feature with
       countersink/counterbore
 - [ ] Recipe: `parameters` with simple expressions (e.g. `"t": 12`, `"hole_d": "t * 0.6"`)
-- [ ] `datielao inspect --brief` / `--holes-only` for token-efficient LLM context
+- [ ] `mechanical3d inspect --brief` / `--holes-only` for token-efficient LLM context
 - [ ] MCP resources: expose open documents and computed artifacts as resources
 - [ ] MCP prompts: ready-made prompts ("model a flange from this drawing", ...)
 - [ ] `compare` GD&T-style report: hole-table diff (added/removed/resized holes)
@@ -73,7 +73,7 @@ and builds exact parametric parts from JSON recipes.
 ## Non-goals
 
 - Writing proprietary native files (`.sldprt`, `.CATPart`, `.prt`) — these
-  formats are closed; Mech3D reads them and exports STEP/IGES.
+  formats are closed; Mechanical 3D Modeling reads them and exports STEP/IGES.
 - C/C++ geometry kernel bindings (OpenCASCADE, Parasolid, ACIS). The project
   is pure Rust end to end.
 - CAM toolpath generation and FEA solving.

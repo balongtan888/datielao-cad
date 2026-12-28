@@ -1,24 +1,24 @@
-//! `datielao` — Mech3D CAD command line interface.
+//! `mechanical3d` — Mechanical 3D Modeling command line interface.
 
 mod mcp;
 mod text;
 
 use anyhow::{bail, Result};
 use clap::{Parser, Subcommand};
-use datielao_cad::inspect::inspect_path;
-use datielao_cad::measure::measure_path;
-use datielao_cad::recipe::{
+use mechanical3d_cad::inspect::inspect_path;
+use mechanical3d_cad::measure::measure_path;
+use mechanical3d_cad::recipe::{
     create_from_recipe, example_recipe, load_recipe, parse_recipe, recipe_schema, CreateTargets,
 };
-use datielao_cad::{compare_paths, export_path, supported_formats, TessellateOptions, VERSION};
+use mechanical3d_cad::{compare_paths, export_path, supported_formats, TessellateOptions, VERSION};
 use serde::Serialize;
 use std::path::PathBuf;
 
 #[derive(Parser)]
 #[command(
-    name = "datielao",
+    name = "mechanical3d",
     version = VERSION,
-    about = "Mech3D CAD 机械三维建模 — AI-native mechanical 3D CAD CLI: inspect / measure / convert / compare / create"
+    about = "Mechanical 3D Modeling 机械三维建模 — AI-native mechanical 3D CAD CLI: inspect / measure / convert / compare / create"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -283,7 +283,7 @@ fn run(cmd: Cmd) -> Result<()> {
             mcp::serve()?;
         }
         Cmd::Version => {
-            println!("datielao {VERSION}");
+            println!("mechanical3d {VERSION}");
         }
     }
     Ok(())

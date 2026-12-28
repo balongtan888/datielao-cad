@@ -4,10 +4,10 @@
 use crate::decode::{decode_file, inspect_container, DecodedModel, InspectInfo, LossInfo};
 use crate::measure::{measure_decoded, BBoxOut};
 use anyhow::{Context, Result};
-use datielao_core::format::{detect_format, FileFormat};
-use datielao_core::mesh::{MassProperties, Mesh, WatertightReport};
-use datielao_core::step_census::{step_census, StepCensus};
-use datielao_core::{read_mesh_as, BBox};
+use mechanical3d_core::format::{detect_format, FileFormat};
+use mechanical3d_core::mesh::{MassProperties, Mesh, WatertightReport};
+use mechanical3d_core::step_census::{step_census, StepCensus};
+use mechanical3d_core::{read_mesh_as, BBox};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::path::Path;
@@ -142,7 +142,7 @@ pub fn inspect_path(path: &Path) -> Result<InspectReport> {
     let format = detect_format(path);
     if format == FileFormat::Unknown {
         anyhow::bail!(
-            "unrecognized CAD format: {} (run `datielao formats` to see supported formats)",
+            "unrecognized CAD format: {} (run `mechanical3d formats` to see supported formats)",
             path.display()
         );
     }

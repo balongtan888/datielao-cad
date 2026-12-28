@@ -1,16 +1,16 @@
 # Recipe language (text-to-CAD)
 
 A **recipe** is a small JSON document describing a mechanical part as a CSG /
-feature tree. `datielao create` (or the MCP tool `create_model`) evaluates it
+feature tree. `mechanical3d create` (or the MCP tool `create_model`) evaluates it
 with the exact B-rep kernel and writes a real STEP file — plus an optional
-triangle mesh. This is the "text-to-CAD" surface of Mech3D CAD: an LLM can
+triangle mesh. This is the "text-to-CAD" surface of Mechanical 3D Modeling: an LLM can
 generate a recipe, and get back an editable, measurable, manufacturable solid.
 
 Get a machine-readable summary at any time:
 
 ```bash
-datielao recipe schema     # schema-style JSON description + worked example
-datielao recipe example    # the built-in demo recipe (mounting plate)
+mechanical3d recipe schema     # schema-style JSON description + worked example
+mechanical3d recipe example    # the built-in demo recipe (mounting plate)
 ```
 
 ## Top level
@@ -63,7 +63,7 @@ cut with several tools is written as nested `union`s (see the example below).
 
 | op | fields | notes |
 | -- | ------ | ----- |
-| `round` | `solid`, `edges`, `radius` | fillet/round the selected edges. `edges` is `"all"` (default) or a list of edge indices. Edge indices follow the kernel's edge order of `solid`; use `datielao inspect` on an intermediate STEP to discover them, or `"all"` for boxes. |
+| `round` | `solid`, `edges`, `radius` | fillet/round the selected edges. `edges` is `"all"` (default) or a list of edge indices. Edge indices follow the kernel's edge order of `solid`; use `mechanical3d inspect` on an intermediate STEP to discover them, or `"all"` for boxes. |
 | `translate` | `solid`, `by` | rigid translation by vector `by` |
 | `rotate` | `solid`, `origin`, `axis`, `angle_deg` | right-hand rotation about the line through `origin` along `axis`; angle in **degrees** |
 | `pattern_linear` | `solid`, `count`, `offset` | union of `count` (2–500) copies, copy `k` translated by `k · offset` — bolt rows / slots / repeated ribs |
@@ -91,7 +91,7 @@ A full example is `examples/pattern_flange.json`: a Ø120 × 15 flange with a
 
 ## Worked example: mounting plate
 
-The built-in example (`datielao create --example`) — a 100 × 60 × 12 mm plate
+The built-in example (`mechanical3d create --example`) — a 100 × 60 × 12 mm plate
 with a Ø36 × 10 boss, a Ø16 through bore and four Ø9 (M9 clearance) holes:
 
 ```json
@@ -130,7 +130,7 @@ with a Ø36 × 10 boss, a Ø16 through bore and four Ø9 (M9 clearance) holes:
 Build it:
 
 ```bash
-datielao create --example -o mounting_plate.step --mesh mounting_plate.stl
+mechanical3d create --example -o mounting_plate.step --mesh mounting_plate.stl
 ```
 
 The command prints the resulting volume, area, bounding box, triangle count
@@ -171,8 +171,8 @@ Helical / bevel / internal / planetary gears are on the roadmap.
    successive `cut`s.
 4. **Round after booleans**: apply `round` to the finished solid, or leave it
    off when unsure of edge indices.
-5. **Verify**: after `create`, run `datielao inspect part.step --json` and
-   `datielao measure part.step --json` to confirm volume, bbox and hole
+5. **Verify**: after `create`, run `mechanical3d inspect part.step --json` and
+   `mechanical3d measure part.step --json` to confirm volume, bbox and hole
    diameters. `inspect` lists every cylindrical face diameter.
 6. **Densities** (g/cm³): steel 7.85, stainless 7.93, cast iron 7.20,
    aluminium 2.70, titanium 4.51, brass 8.50, copper 8.96, POM 1.41, ABS 1.04.

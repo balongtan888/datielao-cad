@@ -1,12 +1,12 @@
-# 机械三维建模：Mech3D CAD
+# Mechanical 3D Modeling
 
-[![CI](https://github.com/balongtan888/datielao-cad/actions/workflows/ci.yml/badge.svg)](https://github.com/balongtan888/datielao-cad/actions/workflows/ci.yml)
+[![CI](https://github.com/balongtan888/mechanical-3d-modeling/actions/workflows/ci.yml/badge.svg)](https://github.com/balongtan888/mechanical-3d-modeling/actions/workflows/ci.yml)
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-1.89%2B-orange.svg)](https://www.rust-lang.org/)
 
-> Mech3D CAD — 纯 Rust 写的 AI 原生机械三维 CAD：免装 UG/SolidWorks/CATIA 直接看模、量模、转模，还能用 JSON 配方精确建模并导出 STEP。
+> 机械三维建模 · Mechanical 3D Modeling — 纯 Rust 写的 AI 原生机械三维 CAD：免装 UG/SolidWorks/CATIA 直接看模、量模、转模，还能用 JSON 配方精确建模并导出 STEP。
 
-`datielao-cad` 是一个面向 AI 时代的机械三维建模工具链：一个二进制（`datielao`）同时提供 **命令行 CLI** 和 **MCP stdio 服务**，让 ChatGPT / 豆包 / DeepSeek 等 AI 助手可以直接读机械图纸、量尺寸、做参数化建模、自检结果。
+**Mechanical 3D Modeling（机械三维建模）** 是一个面向 AI 时代的机械三维建模工具链：一个二进制（`mechanical3d`）同时提供 **命令行 CLI** 和 **MCP stdio 服务**，让 ChatGPT / 豆包 / DeepSeek 等 AI 助手可以直接读机械图纸、量尺寸、做参数化建模、自检结果。
 
 ## 它解决什么问题
 
@@ -18,52 +18,52 @@
 
 ## 安装
 
-预编译包（从 GitHub Releases 下载后解压，把 `datielao` 放进 PATH）：
+预编译包（从 GitHub Releases 下载后解压，把 `mechanical3d` 放进 PATH）：
 
 ```bash
 # Linux / macOS 一键安装
-curl -fsSL https://raw.githubusercontent.com/balongtan888/datielao-cad/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/balongtan888/mechanical-3d-modeling/main/install.sh | bash
 ```
 
 ```powershell
 # Windows 一键安装（PowerShell）
-irm https://raw.githubusercontent.com/balongtan888/datielao-cad/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/balongtan888/mechanical-3d-modeling/main/install.ps1 | iex
 ```
 
 自行编译（需要 Rust 1.85+）：
 
 ```bash
-git clone https://github.com/balongtan888/datielao-cad.git
-cd datielao-cad
+git clone https://github.com/balongtan888/mechanical-3d-modeling.git
+cd mechanical3d-cad
 cargo build --release
-./target/release/datielao version
+./target/release/mechanical3d version
 ```
 
 ## 快速上手
 
 ```bash
 # 1. 看格式能力表
-datielao formats
+mechanical3d formats
 
 # 2. 看一个 SolidWorks 零件：拓扑、孔表、包围盒、诊断
-datielao inspect tests/fixtures/plane_front_blind.SLDPRT
+mechanical3d inspect tests/fixtures/plane_front_blind.SLDPRT
 
 # 3. 精确测量（默认钢密度 7.85 g/cm³）
-datielao measure parts/plate.step --density 2.70
+mechanical3d measure parts/plate.step --density 2.70
 
 # 4. 转格式：STEP → STL / OBJ / PLY / 3MF
-datielao mesh parts/plate.step -o out/plate.stl --chord 0.05 --angle 0.3
+mechanical3d mesh parts/plate.step -o out/plate.stl --chord 0.05 --angle 0.3
 
 # 5. 两版图纸对比
-datielao compare plate_v1.step plate_v2.step
+mechanical3d compare plate_v1.step plate_v2.step
 
 # 6. 参数化建模：内置示例安装板，或自己的 JSON 配方
-datielao create --example -o out/mounting_plate.step --mesh out/mounting_plate.stl
-datielao create --recipe examples/gear_spur.json -o out/gear.step
-datielao create --recipe examples/pattern_flange.json -o out/flange.step
+mechanical3d create --example -o out/mounting_plate.step --mesh out/mounting_plate.stl
+mechanical3d create --recipe examples/gear_spur.json -o out/gear.step
+mechanical3d create --recipe examples/pattern_flange.json -o out/flange.step
 
 # 7. 启动 MCP 服务（供 AI 客户端调用）
-datielao mcp
+mechanical3d mcp
 ```
 
 内置示例 `mounting_plate`：100×60×12 mm 安装板 + Ø36×10 凸台 + Ø16 通孔 + 4×Ø9 安装孔。
@@ -103,24 +103,24 @@ datielao mcp
 | SolidWorks 零件/装配 | `.sldprt` `.sldasm` | ✓ | – | cadmpeg |
 | CATIA V5 零件/产品 | `.CATPart` `.CATProduct` | ✓ | – | cadmpeg |
 | Siemens NX 零件 | `.prt` | ✓ | – | cadmpeg |
-| STL（二进制/ASCII） | `.stl` | ✓ | ✓ | datielao-core |
-| OBJ | `.obj` | ✓ | ✓ | datielao-core |
-| PLY（ASCII） | `.ply` | ✓ | ✓ | datielao-core |
-| 3MF | `.3mf` | ✓ | ✓ | datielao-core |
+| STL（二进制/ASCII） | `.stl` | ✓ | ✓ | mechanical3d-core |
+| OBJ | `.obj` | ✓ | ✓ | mechanical3d-core |
+| PLY（ASCII） | `.ply` | ✓ | ✓ | mechanical3d-core |
+| 3MF | `.3mf` | ✓ | ✓ | mechanical3d-core |
 
 各格式解码等级与细节见 [docs/formats.md](docs/formats.md)。
 
 ## MCP：让 AI 直接开机床
 
-`datielao mcp` 是一个 stdio JSON-RPC MCP 服务器，协议版本支持 2024-11-05 / 2025-03-26 / 2025-06-18。
+`mechanical3d mcp` 是一个 stdio JSON-RPC MCP 服务器，协议版本支持 2024-11-05 / 2025-03-26 / 2025-06-18。
 
 在支持 MCP 的客户端（Cursor、Cline、豆包工作台等）中注册：
 
 ```json
 {
   "mcpServers": {
-    "datielao-cad": {
-      "command": "datielao",
+    "mechanical3d-cad": {
+      "command": "mechanical3d",
       "args": ["mcp"]
     }
   }
@@ -137,9 +137,9 @@ datielao mcp
 
 ```
 crates/
-  datielao-core/   格式识别、网格 I/O（STL/OBJ/PLY/3MF）、STEP Part 21 结构分析
-  datielao-cad/    cadmpeg 解码、测量、网格化、对比、导出、JSON recipe 建模
-  datielao-cli/    datielao 命令行 + MCP stdio 服务
+  mechanical3d-core/   格式识别、网格 I/O（STL/OBJ/PLY/3MF）、STEP Part 21 结构分析
+  mechanical3d-cad/    cadmpeg 解码、测量、网格化、对比、导出、JSON recipe 建模
+  mechanical3d-cli/    mechanical3d 命令行 + MCP stdio 服务
 docs/              架构、格式、配方、MCP、路线图、借鉴清单
 examples/          示例配方（cube / flange / pattern_flange / gear_spur）
 scripts/           测试脚本（MCP 冒烟、样例生成）

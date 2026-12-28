@@ -4,8 +4,8 @@
 use crate::decode::decode_file;
 use crate::measure::{measure_decoded, BBoxOut};
 use anyhow::{Context, Result};
-use datielao_core::mesh_io::read_mesh_as;
-use datielao_core::{detect_format, FileFormat};
+use mechanical3d_core::mesh_io::read_mesh_as;
+use mechanical3d_core::{detect_format, FileFormat};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;

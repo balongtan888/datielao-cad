@@ -13,8 +13,8 @@ use cad_kernel::props;
 use cad_kernel::rounds::rounded;
 use cad_kernel::step::{self, Fit};
 use cad_kernel::topo::Brep;
-use datielao_core::mesh_io::{write_stl, write_obj, write_3mf, write_ply, MeshWriteOptions};
-use datielao_core::{FileFormat, Mesh};
+use mechanical3d_core::mesh_io::{write_stl, write_obj, write_3mf, write_ply, MeshWriteOptions};
+use mechanical3d_core::{FileFormat, Mesh};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
 
@@ -494,7 +494,7 @@ pub fn create_from_recipe(recipe: &Recipe, targets: &CreateTargets) -> Result<Cr
 
     if out.bbox_mm.is_none() {
         let pts: Vec<[f64; 3]> = brep.vertices().iter().map(|v| v.p).collect();
-        let b = datielao_core::BBox::from_points(pts.into_iter());
+        let b = mechanical3d_core::BBox::from_points(pts.into_iter());
         out.bbox_mm = b.map(|b| [b.min, b.max]);
     }
 
@@ -774,7 +774,7 @@ fn spur_gear_profile(
 }
 
 /// A demo recipe: a mounting plate with four M9 clearance holes, a central
-/// boss and a through bore. Serves as `datielao create --example`.
+/// boss and a through bore. Serves as `mechanical3d create --example`.
 pub fn example_recipe() -> String {
     let v: serde_json::Value = serde_json::json!({
         "name": "mounting_plate",
@@ -850,10 +850,10 @@ pub fn example_recipe() -> String {
 }
 
 /// JSON Schema–style description of the recipe language (returned by the MCP
-/// `get_recipe_schema` tool and `datielao recipe schema`).
+/// `get_recipe_schema` tool and `mechanical3d recipe schema`).
 pub fn recipe_schema() -> serde_json::Value {
     serde_json::json!({
-        "title": "Mech3D CAD recipe v0.2",
+        "title": "Mechanical 3D Modeling recipe v0.2",
         "description": "A JSON CSG/feature tree. Units are millimetres. Every node is an object with an \"op\" tag. Booleans take nested nodes in \"a\" and \"b\"; \"cut\" subtracts \"b\" from \"a\".",
         "top_level": {
             "name": "optional part name",

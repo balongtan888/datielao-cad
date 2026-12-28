@@ -405,8 +405,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "datielao-cad"
-version = "0.2.0"
+name = "mechanical3d-cad"
+version = "0.2.1"
 dependencies = [
  "anyhow",
  "cad-kernel",
@@ -416,27 +416,27 @@ dependencies = [
  "cadmpeg-measure",
  "cadmpeg-registry",
  "cadmpeg-tessellate",
- "datielao-core",
+ "mechanical3d-core",
  "serde",
  "serde_json",
  "thiserror",
 ]
 
 [[package]]
-name = "datielao-cli"
-version = "0.2.0"
+name = "mechanical3d-cli"
+version = "0.2.1"
 dependencies = [
  "anyhow",
  "clap",
- "datielao-cad",
- "datielao-core",
+ "mechanical3d-cad",
+ "mechanical3d-core",
  "serde",
  "serde_json",
 ]
 
 [[package]]
-name = "datielao-core"
-version = "0.2.0"
+name = "mechanical3d-core"
+version = "0.2.1"
 dependencies = [
  "anyhow",
  "roxmltree 0.20.0",

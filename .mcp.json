@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "datielao-cad": {
-      "command": "datielao",
+    "mechanical3d-cad": {
+      "command": "mechanical3d",
       "args": [
         "mcp"
       ]

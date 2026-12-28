@@ -3,8 +3,8 @@
 use crate::decode::{decode_file, encode_brep};
 use crate::tessellate::{tessellate_decoded, TessellateOptions};
 use anyhow::{anyhow, bail, Context, Result};
-use datielao_core::mesh_io::{read_mesh_as, write_mesh_as, MeshWriteOptions};
-use datielao_core::{detect_format, FileFormat};
+use mechanical3d_core::mesh_io::{read_mesh_as, write_mesh_as, MeshWriteOptions};
+use mechanical3d_core::{detect_format, FileFormat};
 use serde::{Deserialize, Serialize};
 use std::path::Path;
 
@@ -83,7 +83,7 @@ pub fn export_path(
             out.vertices = Some(mesh.vertices.len());
         } else {
             bail!(
-                "mesh → {} conversion is not supported in v0.1: STEP/IGES output needs a B-rep source (use `datielao create --recipe` to build an exact solid, or export STEP from the original CAD software)",
+                "mesh → {} conversion is not supported in v0.1: STEP/IGES output needs a B-rep source (use `mechanical3d create --recipe` to build an exact solid, or export STEP from the original CAD software)",
                 out_fmt.display_name()
             );
         }

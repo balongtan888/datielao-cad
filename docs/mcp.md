@@ -1,6 +1,6 @@
 # MCP server
 
-`datielao mcp` runs a **Model Context Protocol** server over stdio
+`mechanical3d mcp` runs a **Model Context Protocol** server over stdio
 (newline-delimited JSON-RPC 2.0 on stdin/stdout; logs go to stderr). Any MCP
 client — Cursor, Windsurf, 豆包工作台, or your own agent —
 can then inspect, measure, convert, compare and *create* mechanical CAD
@@ -13,21 +13,21 @@ models using natural language.
 ```json
 {
   "mcpServers": {
-    "datielao": {
-      "command": "datielao",
+    "mechanical3d": {
+      "command": "mechanical3d",
       "args": ["mcp"]
     }
   }
 }
 ```
 
-If `datielao` is not on `PATH`, use an absolute path:
+If `mechanical3d` is not on `PATH`, use an absolute path:
 
 ```json
 {
   "mcpServers": {
-    "datielao": {
-      "command": "C:\\Users\\you\\AppData\\Local\\Programs\\datielao\\datielao.exe",
+    "mechanical3d": {
+      "command": "C:\\Users\\you\\AppData\\Local\\Programs\\mechanical3d\\mechanical3d.exe",
       "args": ["mcp"]
     }
   }
@@ -37,7 +37,7 @@ If `datielao` is not on `PATH`, use an absolute path:
 Protocol support: `initialize` (protocol versions `2024-11-05`, `2025-03-26`,
 `2025-06-18`), `ping`, `tools/list`, `tools/call`, notifications
 (`notifications/initialized`, `notifications/cancelled`, ...). Server info:
-`name: datielao-cad`, `title: Mech3D CAD`.
+`name: mechanical3d-cad`, `title: Mechanical 3D Modeling`.
 
 ## Tools
 
@@ -94,7 +94,7 @@ No arguments. Returns the recipe language description plus the worked example.
 
 ```
 → {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"demo","version":"0.1"}}}
-← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"datielao-cad","title":"Mech3D CAD","version":"0.1.0"},"instructions":"..."}}
+← {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{"listChanged":false}},"serverInfo":{"name":"mechanical3d-cad","title":"Mechanical 3D Modeling","version":"0.1.0"},"instructions":"..."}}
 → {"jsonrpc":"2.0","method":"notifications/initialized"}
 → {"jsonrpc":"2.0","id":2,"method":"tools/list"}
 ← {"jsonrpc":"2.0","id":2,"result":{"tools":[...8 tools...]}}

@@ -1,6 +1,6 @@
-# Mech3D CAD：机械三维建模
+# Mechanical 3D Modeling
 
-[![CI](https://github.com/balongtan888/datielao-cad/actions/workflows/ci.yml/badge.svg)](https://github.com/balongtan888/datielao-cad/actions/workflows/ci.yml)
+[![CI](https://github.com/balongtan888/mechanical-3d-modeling/actions/workflows/ci.yml/badge.svg)](https://github.com/balongtan888/mechanical-3d-modeling/actions/workflows/ci.yml)
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-1.89%2B-orange.svg)](https://www.rust-lang.org/)
 
@@ -8,42 +8,44 @@
 
 ## What it is
 
+**Mechanical 3D Modeling** is an AI-native mechanical 3D CAD toolchain written in pure Rust: one binary (`mechanical3d`) provides both a CLI and an MCP stdio server.
+
 - **Native CAD reading** via pure-Rust codecs: SolidWorks `.sldprt`/`.sldasm`, CATIA V5 `.CATPart`/`.CATProduct`, Siemens NX `.prt`, STEP AP203/214/242, IGES 5.3, plus STL / OBJ / PLY / 3MF meshes.
 - **Exact measurement** on the B-rep: volume, area, bounding box, centroid, per-body mass; hole table (cylinder diameter histogram); STEP header / entity census.
 - **Parametric modeling**: JSON recipe → exact B-rep → STEP. Nodes: box, cylinder, cone, sphere, torus, square_prism, **involute spur gear (`gear`)**, union/cut/intersect, round (fillet), translate, rotate, **linear pattern (`pattern_linear`)** and **circular pattern (`pattern_polar`)**.
-- **AI-native**: `datielao mcp` exposes 8 MCP tools over stdio so an LLM can create → measure → verify → revise in a loop.
+- **AI-native**: `mechanical3d mcp` exposes 8 MCP tools over stdio so an LLM can create → measure → verify → revise in a loop.
 - **Pure Rust, zero C/C++ dependencies**, single executable, Linux / macOS / Windows.
 
 ## Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/balongtan888/datielao-cad/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/balongtan888/mechanical-3d-modeling/main/install.sh | bash
 ```
 
 ```powershell
-irm https://raw.githubusercontent.com/balongtan888/datielao-cad/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/balongtan888/mechanical-3d-modeling/main/install.ps1 | iex
 ```
 
 From source (Rust 1.85+):
 
 ```bash
-git clone https://github.com/balongtan888/datielao-cad.git
-cd datielao-cad
+git clone https://github.com/balongtan888/mechanical-3d-modeling.git
+cd mechanical3d-cad
 cargo build --release
-./target/release/datielao version
+./target/release/mechanical3d version
 ```
 
 ## Quick start
 
 ```bash
-datielao formats
-datielao inspect tests/fixtures/plane_front_blind.SLDPRT
-datielao measure parts/plate.step --density 7.85
-datielao mesh parts/plate.step -o out/plate.stl --chord 0.05 --angle 0.3
-datielao compare plate_v1.step plate_v2.step
-datielao create --example -o out/mounting_plate.step --mesh out/mounting_plate.stl
-datielao create --recipe examples/gear_spur.json -o out/gear.step
-datielao mcp
+mechanical3d formats
+mechanical3d inspect tests/fixtures/plane_front_blind.SLDPRT
+mechanical3d measure parts/plate.step --density 7.85
+mechanical3d mesh parts/plate.step -o out/plate.stl --chord 0.05 --angle 0.3
+mechanical3d compare plate_v1.step plate_v2.step
+mechanical3d create --example -o out/mounting_plate.step --mesh out/mounting_plate.stl
+mechanical3d create --recipe examples/gear_spur.json -o out/gear.step
+mechanical3d mcp
 ```
 
 ### Spur gear recipe
@@ -75,7 +77,7 @@ Fields: `center` (gear bottom-face centre), `axis` (extrusion axis), `module` (p
 ```json
 {
   "mcpServers": {
-    "datielao-cad": { "command": "datielao", "args": ["mcp"] }
+    "mechanical3d-cad": { "command": "mechanical3d", "args": ["mcp"] }
   }
 }
 ```

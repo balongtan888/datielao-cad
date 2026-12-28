@@ -1,11 +1,11 @@
 //! Human-readable text rendering for the CLI.
 
-use datielao_cad::compare::CompareOut;
-use datielao_cad::formats::FormatSupport;
-use datielao_cad::inspect::InspectReport;
-use datielao_cad::measure::MeasureOut;
-use datielao_cad::recipe::CreateOut;
-use datielao_cad::ExportOut;
+use mechanical3d_cad::compare::CompareOut;
+use mechanical3d_cad::formats::FormatSupport;
+use mechanical3d_cad::inspect::InspectReport;
+use mechanical3d_cad::measure::MeasureOut;
+use mechanical3d_cad::recipe::CreateOut;
+use mechanical3d_cad::ExportOut;
 
 /// Formats a number with up to 3 decimals, trimming trailing zeros.
 pub fn f(x: f64) -> String {

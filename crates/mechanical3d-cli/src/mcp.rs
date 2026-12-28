@@ -5,12 +5,12 @@
 //! `tools/list`, `tools/call` and the standard notifications.
 
 use anyhow::Result;
-use datielao_cad::inspect::inspect_path;
-use datielao_cad::measure::measure_path;
-use datielao_cad::recipe::{
+use mechanical3d_cad::inspect::inspect_path;
+use mechanical3d_cad::measure::measure_path;
+use mechanical3d_cad::recipe::{
     create_from_recipe, example_recipe, load_recipe, parse_recipe, recipe_schema, CreateTargets,
 };
-use datielao_cad::{compare_paths, export_path, supported_formats, TessellateOptions, VERSION};
+use mechanical3d_cad::{compare_paths, export_path, supported_formats, TessellateOptions, VERSION};
 use serde_json::{json, Value};
 use std::io::{BufRead, BufReader, Write};
 use std::path::PathBuf;
@@ -19,7 +19,7 @@ pub fn serve() -> Result<()> {
     let stdin = std::io::stdin();
     let stdout = std::io::stdout();
     let mut out = stdout.lock();
-    eprintln!("datielao mcp server {VERSION} ready (stdio)");
+    eprintln!("mechanical3d mcp server {VERSION} ready (stdio)");
     for line in BufReader::new(stdin.lock()).lines() {
         let line = match line {
             Ok(l) => l,
@@ -68,8 +68,8 @@ fn handle_message(msg: &Value) -> Option<Value> {
             ok(id, json!({
                 "protocolVersion": version,
                 "capabilities": { "tools": { "listChanged": false } },
-                "serverInfo": { "name": "datielao-cad", "title": "Mech3D CAD", "version": VERSION },
-                "instructions": "Mech3D CAD (机械三维建模) — AI-native mechanical 3D CAD tools. Use inspect_model to understand a CAD file (STEP/IGES/SolidWorks .sldprt/.sldasm/CATIA V5 .CATPart/.CATProduct/Siemens NX .prt/STL/OBJ/PLY/3MF), measure_model for exact volume/area/bbox/mass, mesh_model or convert_model to export, compare_models for revision diffs, and create_model with a recipe (see get_recipe_schema) to build exact B-rep parts from JSON and export STEP/mesh. File paths may be absolute or relative to the server working directory."
+                "serverInfo": { "name": "mechanical3d-cad", "title": "Mechanical 3D Modeling", "version": VERSION },
+                "instructions": "Mechanical 3D Modeling (机械三维建模) — AI-native mechanical 3D CAD tools. Use inspect_model to understand a CAD file (STEP/IGES/SolidWorks .sldprt/.sldasm/CATIA V5 .CATPart/.CATProduct/Siemens NX .prt/STL/OBJ/PLY/3MF), measure_model for exact volume/area/bbox/mass, mesh_model or convert_model to export, compare_models for revision diffs, and create_model with a recipe (see get_recipe_schema) to build exact B-rep parts from JSON and export STEP/mesh. File paths may be absolute or relative to the server working directory."
             }))
         }),
         "notifications/initialized" | "notifications/cancelled" | "notifications/progress" => None,
@@ -209,7 +209,7 @@ fn tools_list() -> Vec<Value> {
         ),
         tool(
             "get_recipe_schema",
-            "Return the Mech3D CAD recipe language description (node types, fields, constraints) plus a complete worked example recipe.",
+            "Return the Mechanical 3D Modeling recipe language description (node types, fields, constraints) plus a complete worked example recipe.",
             json!({ "type": "object", "properties": {}, "additionalProperties": false }),
         ),
     ]

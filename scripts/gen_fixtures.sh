@@ -3,7 +3,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-BIN="${1:-target/debug/datielao}"
+BIN="${1:-target/debug/mechanical3d}"
 OUT="tests/fixtures"
 mkdir -p "$OUT"
 
