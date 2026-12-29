@@ -152,7 +152,7 @@ dependencies = [
  "cadmpeg-ir",
  "cadmpeg-parasolid",
  "flate2",
- "roxmltree 0.21.3",
+ "roxmltree",
  "serde",
  "serde_json",
  "sha2",
@@ -171,7 +171,7 @@ dependencies = [
  "crc32fast",
  "flate2",
  "rmp",
- "roxmltree 0.21.3",
+ "roxmltree",
  "serde",
  "serde_json",
  "sha2",
@@ -213,7 +213,7 @@ checksum = "5f5b7d2834b48bd9929f8428bd511ca5e03d331d36e5f4fbcf20e93fde8e3498"
 dependencies = [
  "flate2",
  "memchr",
- "roxmltree 0.21.3",
+ "roxmltree",
  "ruzstd",
  "schemars",
  "serde",
@@ -405,46 +405,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "mechanical3d-cad"
-version = "0.2.1"
-dependencies = [
- "anyhow",
- "cad-kernel",
- "cadmpeg-container",
- "cadmpeg-core",
- "cadmpeg-ir",
- "cadmpeg-measure",
- "cadmpeg-registry",
- "cadmpeg-tessellate",
- "mechanical3d-core",
- "serde",
- "serde_json",
- "thiserror",
-]
-
-[[package]]
-name = "mechanical3d-cli"
-version = "0.2.1"
-dependencies = [
- "anyhow",
- "clap",
- "mechanical3d-cad",
- "mechanical3d-core",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "mechanical3d-core"
-version = "0.2.1"
-dependencies = [
- "anyhow",
- "roxmltree 0.20.0",
- "serde",
- "zip 2.6.1",
-]
-
-[[package]]
 name = "derive_arbitrary"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -589,6 +549,46 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
+name = "mechanical3d-cad"
+version = "0.2.1"
+dependencies = [
+ "anyhow",
+ "cad-kernel",
+ "cadmpeg-container",
+ "cadmpeg-core",
+ "cadmpeg-ir",
+ "cadmpeg-measure",
+ "cadmpeg-registry",
+ "cadmpeg-tessellate",
+ "mechanical3d-core",
+ "serde",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
+name = "mechanical3d-cli"
+version = "0.2.1"
+dependencies = [
+ "anyhow",
+ "clap",
+ "mechanical3d-cad",
+ "mechanical3d-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "mechanical3d-core"
+version = "0.2.1"
+dependencies = [
+ "anyhow",
+ "roxmltree",
+ "serde",
+ "zip 2.6.1",
+]
+
+[[package]]
 name = "memchr"
 version = "2.8.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -704,12 +704,6 @@ checksum = "4ba8be72d372b2c9b35542551678538b562e7cf86c3315773cae48dfbfe7790c"
 dependencies = [
  "num-traits",
 ]
-
-[[package]]
-name = "roxmltree"
-version = "0.20.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6c20b6793b5c2fa6553b250154b78d6d0db37e72700ae35fad9387a46f487c97"
 
 [[package]]
 name = "roxmltree"
